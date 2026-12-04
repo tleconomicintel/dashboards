@@ -36,18 +36,23 @@
   --info-bg: #E8EEF7;
   --pos: #A32D2D;          /* more concentrated */
   --neg: #0F6E56;          /* less concentrated */
-  --line: #2D5293;
+  /* Brand navy scale: one family for every chart role */
+  --navy-900: #0A1729; --navy-800: #122648; --navy-700: #1B3A6B; --navy-600: #2D5293;
+  --navy-500: #4A6FB0; --navy-400: #6F8DC4; --navy-300: #9FB5DB; --navy-200: #CBD8EC;
+  --line: var(--navy-700);       /* main series */
+  --line-2: var(--navy-500);     /* secondary series (text-safe, 4.9:1) */
+  --line-3: var(--navy-400);     /* unselected bars (3.3:1, graphics only) */
+  --area: var(--navy-600);       /* fill under the main series */
+  --path: #7D8A9C;               /* slate: target path */
+  --band: var(--navy-600);       /* concentration washes, darker = more concentrated */
+  --threshold: #8A97A8;
+  --grid: rgba(27,58,107,0.10);
+  --crosshair: rgba(18,38,72,0.35);
   --track: #ECE9E1;
   --border: rgba(60,45,20,0.12);
   --border-2: rgba(60,45,20,0.26);
   --input-border: rgba(60,45,20,0.5);   /* 3:1 against the card, for select boundaries */
-  --shadow: 0 1px 2px rgba(60,45,20,0.04), 0 6px 20px -10px rgba(60,45,20,0.12);
-  --band-l: #5BA59A;
-  --band-m: #E8B470;
-  --band-h: #C75A35;
-  /* Text-safe inks (4.5:1 or better on the card) for chart labels; the fills above stay decorative */
-  --band-l-ink: #2F7A6E;
-  --band-h-ink: #A8452A;
+  --shadow: 0 1px 2px rgba(10,23,41,0.05), 0 8px 24px -12px rgba(10,23,41,0.16);
   --ev-shock: #8A5A0B;
   --ev-agreement: #0F6E56;
   --ev-friction: #9A3D1F;
@@ -56,24 +61,30 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --page: #0E1218;
-    --card: #161B24;
-    --card-soft: #1A1F29;
+    --page: #0E1626;
+    --card: #152036;
+    --card-soft: #1A2740;
     --text-1: #ECEDEF;
     --text-2: #A6ADBA;
     --text-3: #8A92A0;
     --link: #8FB3E8;
-    --info-bg: #14304F;
+    --info-bg: #1D3559;
     --pos: #F08A89;
     --neg: #5DCAA5;
     --line: #8FB3E8;
-    --track: #252C38;
+    --line-2: #6F8DC4;
+    --line-3: #4A6FB0;
+    --area: #8FB3E8;
+    --path: #8E9BB0;
+    --band: #8FB3E8;
+    --threshold: #6E7C93;
+    --grid: rgba(143,179,232,0.12);
+    --crosshair: rgba(216,221,227,0.45);
+    --track: #22304A;
     --border: rgba(255,255,255,0.12);
     --border-2: rgba(255,255,255,0.24);
     --input-border: rgba(255,255,255,0.42);
     --shadow: none;
-    --band-l-ink: #7CC4B8;
-    --band-h-ink: #EE8C6B;
     --ev-shock: #E0A94A;
     --ev-agreement: #5DCAA5;
     --ev-friction: #EE8C6B;
@@ -85,7 +96,7 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--page); color: var(--text-1); font-family: var(--font-sans); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
 a { color: var(--link); }
 button, select { font: inherit; }
-:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; box-shadow: 0 0 0 5px var(--info-bg); }
 [hidden] { display: none !important; }
 p { text-wrap: pretty; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -130,8 +141,14 @@ select { width: 100%; padding: 8px 10px; font-size: 14px; border: 1px solid var(
 .swatch-dash { border-top: 1px solid var(--line); opacity: 0.45; }
 .swatch-ev { width: 10px; height: 10px; border: 0; border-radius: 2px; }
 .legend-hint { color: var(--text-3); }
-.swatch-path { border-top: 2px dashed var(--text-2); }
-.swatch-excl { border-top: 2px solid var(--ev-shock); }
+.swatch-path { border-top: 2px dashed var(--path); }
+.swatch-excl { border-top: 2px solid var(--line-2); }
+svg text { font-variant-numeric: tabular-nums; }
+@keyframes tl-draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+.draw-in { stroke-dasharray: var(--len); animation: tl-draw 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.fade-in { animation: tl-fade 0.7s ease-out both; }
+@keyframes tl-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .draw-in, .fade-in { animation: none; stroke-dasharray: none; } }
 .tt-ahead { margin: 14px 0 0; max-width: 760px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
 .page-head-roomy { margin-bottom: 36px; }   /* tracker page: room between the hero and the chart */
 .page-head-roomy ~ .card { margin-bottom: 28px; }
@@ -400,7 +417,8 @@ function svgEl(tag, attrs, text) {
   if (text != null) e.textContent = text;
   return e;
 }
-const M = {left: 40, right: 40, top: 12, bottom: 24};   // right: room for the end labels
+const M = {left: 40, right: 40, top: 12, bottom: 24};
+let ttDrawn = false;   // the actual line draws in once, on first load   // right: room for the end labels
 
 // ── Non-US export target tracker ────────────────────────────────
 // Fixed view: Canada, all goods, domestic exports outside the US.
@@ -583,7 +601,7 @@ function renderTrackerChart() {
   const sy = v => y0 + (1 - (v - yMin) / (yMax - yMin)) * (y1 - y0);
 
   for (let t = yMin; t <= yMax; t += step) {
-    svg.appendChild(svgEl('line', {x1: x0, y1: sy(t), x2: x1, y2: sy(t), stroke: t === 100 ? 'var(--border-2)' : 'var(--border)', 'stroke-width': 1}));
+    svg.appendChild(svgEl('line', {x1: x0, y1: sy(t), x2: x1, y2: sy(t), stroke: t === 100 ? 'var(--border-2)' : 'var(--grid)', 'stroke-width': 1}));
     svg.appendChild(svgEl('text', {x: x0 - 6, y: sy(t) + 4, 'font-size': 11, fill: 'var(--text-3)', 'text-anchor': 'end'}, t));
   }
   const years = [];
@@ -596,20 +614,35 @@ function renderTrackerChart() {
     stroke: 'var(--card)', 'stroke-width': 3, 'stroke-linejoin': 'round', 'paint-order': 'stroke'}, '2024 = 100'));
 
   const line = (from, to, get) => { let d = ''; for (let i = from; i <= to; i++) d += (i === from ? 'M' : 'L') + sx(i).toFixed(1) + ',' + sy(get(i)).toFixed(1); return d; };
-  svg.appendChild(svgEl('path', {d: line(TT_P0, e, i => ttAt('path', i)), fill: 'none', stroke: 'var(--text-2)', 'stroke-width': 2, 'stroke-dasharray': '5,4'}));
-  if (showEx) svg.appendChild(svgEl('path', {d: line(0, e, i => EX.index[i]), fill: 'none', stroke: 'var(--ev-shock)', 'stroke-width': 2, 'stroke-linejoin': 'round'}));
-  svg.appendChild(svgEl('path', {d: line(0, e, i => TT.index[i]), fill: 'none', stroke: 'var(--line)', 'stroke-width': 2.5, 'stroke-linejoin': 'round'}));
-  svg.appendChild(svgEl('circle', {cx: sx(e), cy: sy(TT.index[e]), r: 4, fill: 'var(--line)'}));
+  // Soft brand gradient under the actual line
+  const defs = svgEl('defs', {}), grad = svgEl('linearGradient', {id: 'tt-area', x1: 0, y1: 0, x2: 0, y2: 1});
+  grad.append(svgEl('stop', {offset: '0%', 'stop-color': 'var(--area)', 'stop-opacity': 0.16}),
+              svgEl('stop', {offset: '100%', 'stop-color': 'var(--area)', 'stop-opacity': 0}));
+  defs.appendChild(grad);
+  const actual = line(0, e, i => TT.index[i]);
+  const area = svgEl('path', {d: actual + 'L' + sx(e).toFixed(1) + ',' + y1 + 'L' + sx(0).toFixed(1) + ',' + y1 + 'Z', fill: 'url(#tt-area)', stroke: 'none'});
+  svg.append(defs, area);
+  svg.appendChild(svgEl('path', {d: line(TT_P0, e, i => ttAt('path', i)), fill: 'none', stroke: 'var(--path)', 'stroke-width': 1.75, 'stroke-dasharray': '5,4'}));
+  if (showEx) svg.appendChild(svgEl('path', {d: line(0, e, i => EX.index[i]), fill: 'none', stroke: 'var(--line-2)', 'stroke-width': 1.75, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}));
+  const main = svgEl('path', {d: actual, fill: 'none', stroke: 'var(--line)', 'stroke-width': 2.25, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'});
+  svg.appendChild(main);
+  svg.appendChild(svgEl('circle', {cx: sx(e), cy: sy(TT.index[e]), r: 4.5, fill: 'var(--line)', stroke: 'var(--card)', 'stroke-width': 2}));
+  if (!ttDrawn) {
+    ttDrawn = true;
+    main.style.setProperty('--len', Math.ceil(main.getTotalLength()));
+    main.classList.add('draw-in');
+    area.classList.add('fade-in');
+  }
 
   // End labels: each line's latest value, nudged apart so they never overlap
   const ends = [{v: TT.index[e], c: 'var(--line)'}, {v: ttAt('path', e), c: 'var(--text-2)'}]
-    .concat(showEx ? [{v: EX.index[e], c: 'var(--ev-shock)'}] : []).map(o => Object.assign(o, {y: sy(o.v)}))
+    .concat(showEx ? [{v: EX.index[e], c: 'var(--line-2)'}] : []).map(o => Object.assign(o, {y: sy(o.v)}))
     .sort((a, b) => a.y - b.y);
   ends.forEach((o, k) => { if (k && o.y - ends[k - 1].y < 13) o.y = ends[k - 1].y + 13; });
   ends.forEach(o => svg.appendChild(svgEl('text', {x: x1 + 6, y: o.y + 4, 'font-size': 11.5, 'font-weight': 700, fill: o.c}, o.v.toFixed(0))));
 
-  const guide = svgEl('line', {y1: y0, y2: y1, stroke: 'var(--text-3)', 'stroke-width': 1, 'stroke-dasharray': '2,2', visibility: 'hidden'});
-  const dot = svgEl('circle', {r: 4, fill: 'var(--line)', stroke: 'var(--card)', 'stroke-width': 2, visibility: 'hidden'});
+  const guide = svgEl('line', {y1: y0, y2: y1, stroke: 'var(--crosshair)', 'stroke-width': 1, visibility: 'hidden'});
+  const dot = svgEl('circle', {r: 5, fill: 'var(--line)', stroke: 'var(--card)', 'stroke-width': 2, visibility: 'hidden'});
   svg.append(guide, dot);
   Object.assign(ttChart, {W, e, x0, x1, sx, sy, guide, dot});
 }
