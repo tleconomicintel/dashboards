@@ -205,6 +205,4 @@ figcaption { font-size: 14px; color: var(--color-text-tertiary); margin-top: 8px
   .columns dd { margin-bottom: 10px; }
 }
 
-.why { max-width: 760px; }
-.why p { margin: 0 0 12px; }
-.why p:last-child { color: var(--color-text-secondary); }
+.why { max-width: 760px; margin: 0 0 24px; }
