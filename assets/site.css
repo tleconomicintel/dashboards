@@ -1,6 +1,9 @@
 :root {
-  --brand-navy: #1B3A6B;
-  --brand-blue: #2D5293;
+  /* Brand navy scale, shared with the dashboard pages */
+  --navy-900: #0A1729; --navy-800: #122648; --navy-700: #1B3A6B; --navy-600: #2D5293;
+  --navy-500: #4A6FB0; --navy-400: #6F8DC4; --navy-300: #9FB5DB; --navy-200: #CBD8EC; --navy-100: #E8EEF7;
+  --brand-navy: var(--navy-700);
+  --brand-blue: var(--navy-600);
   --color-page-bg: #F4F2EC;
   --color-card-bg: #FFFDF9;
   --color-card-bg-soft: #F8F6F0;
@@ -11,21 +14,23 @@
   --color-warning-bg: #FAEEDA;
   --color-warning-text: #7A4A10;
   --link: var(--brand-blue);
-  --tag-monitor: #2D5293;
-  --tag-longform: #0F6E56;
-  --rule-strong: #1B3A6B;
-  --spark: #2D5293;
-  --shadow: 0 1px 2px rgba(60,45,20,0.04), 0 6px 20px -10px rgba(60,45,20,0.12);
-  --shadow-raised: 0 2px 4px rgba(60,45,20,0.05), 0 14px 30px -12px rgba(60,45,20,0.18);
+  --tag-monitor: var(--navy-500);    /* the two article types: two shades of one navy, told apart by their labels */
+  --tag-longform: var(--navy-800);
+  --rule-strong: var(--navy-700);
+  --spark: var(--navy-700);
+  --spark-area: var(--navy-600);
+  --focus-halo: var(--navy-100);
+  --shadow: 0 1px 2px rgba(10,23,41,0.05), 0 8px 24px -12px rgba(10,23,41,0.16);
+  --shadow-raised: 0 2px 4px rgba(10,23,41,0.06), 0 16px 32px -12px rgba(10,23,41,0.22);
   --radius: 14px;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-page-bg: #0E1218;
-    --color-card-bg: #161B24;
-    --color-card-bg-soft: #1A1F29;
+    --color-page-bg: #0E1626;
+    --color-card-bg: #152036;
+    --color-card-bg-soft: #1A2740;
     --color-text-primary: #ECEDEF;
     --color-text-secondary: #A6ADBA;
     --color-text-tertiary: #8A92A0;
@@ -34,15 +39,17 @@
     --color-warning-text: #F5C98A;
     --link: #8FB3E8;
     --tag-monitor: #8FB3E8;
-    --tag-longform: #5DCAA5;
+    --tag-longform: #B8C5D4;
     --rule-strong: #8FB3E8;
     --spark: #8FB3E8;
+    --spark-area: #8FB3E8;
+    --focus-halo: #1D3559;
     --shadow: none;
     --shadow-raised: 0 0 0 1px rgba(255,255,255,0.18);
   }
 }
 @media (prefers-color-scheme: dark) {   /* filled buttons and the selected filter need 3:1 against the dark page */
-  .btn:not(.btn-quiet), .filter[aria-pressed="true"] { background: #8FB3E8; border-color: #8FB3E8; color: #0E1218; }
+  .btn:not(.btn-quiet), .filter[aria-pressed="true"] { background: #8FB3E8; border-color: #8FB3E8; color: #0E1626; }
   .btn:not(.btn-quiet):hover { background: #B5CDEF; }
 }
 * { box-sizing: border-box; }
@@ -50,7 +57,7 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--color-page-bg); color: var(--color-text-primary); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 a { color: var(--link); }
 img { max-width: 100%; height: auto; }
-:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; box-shadow: 0 0 0 5px var(--focus-halo); }
 p, li, dd, figcaption { text-wrap: pretty; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* avoid a single word alone on the last line */
 
@@ -154,8 +161,12 @@ figcaption { font-size: 14px; color: var(--color-text-tertiary); margin-top: 8px
 .stat-status { font-size: 14px; font-weight: 600; color: var(--tag-monitor); }
 .stat-context { font-size: 14px; color: var(--color-text-tertiary); }
 .spark { display: block; width: 100%; height: auto; aspect-ratio: 300 / 64; margin-top: 10px; overflow: visible; }
-.spark-line { fill: none; stroke: var(--spark); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.spark-dot { fill: var(--spark); }
+.spark-line { fill: none; stroke: var(--spark); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.spark-area { fill: url(#spark-fade); }
+.spark-fade-top { stop-color: var(--spark-area); stop-opacity: 0.16; }
+.spark-fade-bottom { stop-color: var(--spark-area); stop-opacity: 0; }
+.spark-dot { fill: var(--spark); stroke: var(--color-card-bg); stroke-width: 2; }
+.spark-axis { font-variant-numeric: tabular-nums; }
 .spark-axis { font-size: 11px; fill: var(--color-text-tertiary); }
 .product-links { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
 .product-links a:not(.btn) { font-weight: 600; font-size: 15px; }
