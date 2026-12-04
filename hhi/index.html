@@ -21,6 +21,7 @@
 // The methodology and download sections now have their own pages; keep old links working.
 if (location.hash === '#methodology') location.replace('/hhi/methodology/');
 else if (location.hash === '#data-download') location.replace('/hhi/data/');
+else if (location.hash === '#target') location.replace('/hhi/tracker/');   // the 2035 tracker has its own page
 </script>
 
 <!-- tl-chrome:head -->
@@ -100,28 +101,21 @@ p { text-wrap: pretty; }
 .page-title { font-family: var(--font-serif); font-size: 34px; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
 .page-lede { max-width: 780px; margin: 0 0 8px; font-size: 18px; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
 .page-meta { margin: 0; font-size: 13px; color: var(--text-3); }
-.share { display: flex; align-items: center; gap: 8px; }
-.share-btn, .copy-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; border: 1px solid var(--border); background: var(--card); color: var(--text-2); cursor: pointer; transition: color 0.15s, border-color 0.15s; }
-.share-btn { width: 34px; border-radius: 50%; }
+.copy-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; border: 1px solid var(--border); background: var(--card); color: var(--text-2); cursor: pointer; transition: color 0.15s, border-color 0.15s; }
 .copy-btn { padding: 0 14px; border-radius: 17px; font-size: 13px; font-weight: 600; }
-.share-btn:hover { color: #0A66C2; border-color: #0A66C2; }
 .copy-btn:hover { color: var(--text-1); border-color: var(--border-2); }
 .copy-btn.copied { color: var(--neg); border-color: var(--neg); }
 
-/* Latest analysis: one link */
-.analysis-card { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding: 14px 18px; margin: 0 0 22px; border: 1px solid var(--border); border-radius: 14px; background: var(--info-bg); color: var(--text-1); text-decoration: none; }
-.analysis-eyebrow { font-size: 13px; font-weight: 600; color: var(--link); white-space: nowrap; }
-.analysis-title { flex: 1 1 320px; font-family: var(--font-serif); font-size: 16px; font-weight: 600; line-height: 1.4; }
-.analysis-card:hover .analysis-title { color: var(--link); text-decoration: underline; }
 
 /* View filters */
-.filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; gap: 10px; margin-bottom: 14px; }
+.f-share { display: flex; align-items: center; height: 38px; }
 .filters label { display: block; font-size: 12.5px; font-weight: 600; color: var(--text-2); margin: 0 0 4px 2px; }
 select { width: 100%; padding: 8px 10px; font-size: 14px; border: 1px solid var(--border-2); border-radius: 8px; background: var(--card); color: var(--text-1); cursor: pointer; }
 
-/* The four figures that answer the page's question */
+/* The three figures that answer the page's question */
 #stats { scroll-margin-top: 96px; }   /* clears the sticky header when a table row brings it into view */
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 /* Each tile spans three rows of the shared grid, so labels, figures and notes line up across a row */
 .stat { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 2px; align-content: start; min-width: 0; padding: 16px 18px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
 .stat:first-child { border-top: 3px solid var(--navy); }
@@ -175,7 +169,6 @@ a.tb-btn { text-decoration: none; }
 .seg { display: inline-flex; padding: 2px; border: 1px solid var(--border-2); border-radius: 999px; }
 .seg button { padding: 6px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--text-2); font-size: 13px; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background-color 0.15s, color 0.15s; }
 .seg button[aria-pressed="true"] { background: var(--navy); color: #FFFFFF; }
-.seg-period { display: none; margin: 0 0 12px; }
 .table-wrap { overflow-x: auto; margin: 0 -4px; }
 .cmp { width: 100%; border-collapse: collapse; font-size: 14px; }
 .cmp th, .cmp td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); }
@@ -206,17 +199,30 @@ a.tb-btn { text-decoration: none; }
 .bar-track { width: 96px; height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
 .bar-fill { display: block; height: 100%; border-radius: 4px; }
 
+/* Closing row: where to go next */
+.next { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 6px 0 28px; }
+.next-item { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 14px 16px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; color: var(--text-1); text-decoration: none; transition: border-color 0.15s; }
+.next-item:hover { border-color: var(--link); }
+.next-label { font-size: 12.5px; font-weight: 600; color: var(--link); }
+.next-title { font-family: var(--font-serif); font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+.next-item:hover .next-title { color: var(--link); text-decoration: underline; }
+.next-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
 @media (max-width: 760px) {
   .wrap { padding-top: 22px; }
   .page-title { font-size: 26px; }
   .page-lede { font-size: 16px; }
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .next { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat-value { font-size: 26px; }
   .card { padding: 18px 16px; }
 }
 @media (max-width: 560px) {
   .tt-stats { grid-template-columns: minmax(0, 1fr); }
-  .filters { grid-template-columns: 1fr 1fr; grid-template-areas: "geo partner" "product product"; }
+  .filters { grid-template-columns: 1fr 1fr; grid-template-areas: "geo partner" "product product" "share share"; }
+  .f-share { grid-area: share; height: auto; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats .stat:first-child { grid-column: 1 / -1; }
+  .next { grid-template-columns: minmax(0, 1fr); }
   .f-geo { grid-area: geo; }
   .f-product { grid-area: product; }
   .f-partner { grid-area: partner; }
@@ -225,8 +231,6 @@ a.tb-btn { text-decoration: none; }
   .cmp { font-size: 13px; }
   .cmp th { font-size: 11.5px; }
   .cmp th, .cmp td { padding: 8px 4px; }
-  .seg-period { display: inline-flex; }
-  .cmp.show-p12 .pytd, .cmp.show-pytd .p12 { display: none; }   /* three columns fit a phone */
   #compare { padding: 14px 12px; }
 }
 </style>
@@ -257,9 +261,8 @@ a.tb-btn { text-decoration: none; }
     <a class="tl-product-name" href="/hhi/">Canadian Export Concentration</a>
     <div class="tl-product-tabs">
       <a href="/hhi/" aria-current="page">Dashboard</a>
+      <a href="/hhi/tracker/">2035 tracker</a>
       <a href="/analysis/hhi/">Analysis</a>
-      <a href="/hhi/data/">Data</a>
-      <a href="/hhi/methodology/">Methodology</a>
     </div>
   </div>
 </nav>
@@ -273,11 +276,14 @@ a.tb-btn { text-decoration: none; }
       <p class="page-lede" id="page-lede"></p>
       <p class="page-meta"><span id="latest-data">Data to &mdash;</span> &middot; <span id="pub-date">Updated &mdash;</span></p>
     </div>
-    <div class="share" role="group" aria-label="Share this view">
-      <a class="share-btn" id="share-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftleconomicintel.com%2Fhhi%2F" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn" aria-label="Share on LinkedIn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-      </a>
-      <button class="copy-btn" id="share-copy" type="button">
+  </div>
+
+  <div class="filters" role="group" aria-label="Choose a view">
+    <div class="f-geo"><label for="f-geo">Geography</label><select id="f-geo"></select></div>
+    <div class="f-product"><label for="f-product">Product category</label><select id="f-product"></select></div>
+    <div class="f-partner"><label for="f-partner">Trading partners</label><select id="f-partner"><option value="all">All countries</option><option value="exus">Excluding the US</option></select></div>
+    <div class="f-share">
+      <button class="copy-btn" id="share-copy" type="button" title="Copy a link to this view">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
         <span id="copy-txt">Copy link</span>
       </button>
@@ -285,21 +291,9 @@ a.tb-btn { text-decoration: none; }
     </div>
   </div>
 
-  <a class="analysis-card" id="analysis-card" href="/analysis/hhi/" hidden>
-    <span class="analysis-eyebrow" id="analysis-eyebrow">Latest analysis</span>
-    <span class="analysis-title" id="analysis-title"></span>
-  </a>
-
-  <div class="filters" role="group" aria-label="Choose a view">
-    <div class="f-geo"><label for="f-geo">Geography</label><select id="f-geo"></select></div>
-    <div class="f-product"><label for="f-product">Product category</label><select id="f-product"></select></div>
-    <div class="f-partner"><label for="f-partner">Trading partners</label><select id="f-partner"><option value="all">All countries</option><option value="exus">Excluding the US</option></select></div>
-  </div>
-
   <section class="stats" id="stats" aria-label="Summary for this view" aria-live="polite">
     <div class="stat"><span class="stat-label" id="s1-label">12-month average HHI</span><span class="stat-value" id="s1-value">&mdash;</span><span class="stat-note" id="s1-note"></span></div>
     <div class="stat"><span class="stat-label" id="s2-label">Change from a year earlier</span><span class="stat-value" id="s2-value">&mdash;</span><span class="stat-note" id="s2-note"></span></div>
-    <div class="stat"><span class="stat-label">Equivalent partners</span><span class="stat-value" id="s3-value">&mdash;</span><span class="stat-note" id="s3-note"></span></div>
     <button type="button" class="stat stat-switch" id="stat-other"><span class="stat-label" id="s4-label">Excluding the US</span><span class="stat-value" id="s4-value">&mdash;</span><span class="stat-note" id="s4-note"></span></button>
   </section>
   <p class="scale-note">The HHI runs from 0 (exports spread evenly across many partners) to 1 (all exports to one partner). Low is below 0.15, moderate 0.15 to 0.25, high above 0.25. <a href="/hhi/methodology/">How it is measured</a></p>
@@ -312,7 +306,8 @@ a.tb-btn { text-decoration: none; }
       </div>
       <div class="controls">
         <select id="f-window" aria-label="Time window"><option value="60">Last 5 years</option><option value="120" selected>Last 10 years</option><option value="240">Last 20 years</option><option value="0">Since 1997</option></select>
-        <label class="check" for="f-events"><input type="checkbox" id="f-events" checked> Show events</label>
+        <label class="check" for="f-monthly"><input type="checkbox" id="f-monthly"> Monthly</label>
+        <label class="check" for="f-events"><input type="checkbox" id="f-events"> Events</label>
         <button class="tb-btn" type="button" id="chart-png" title="Download the chart as PNG">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>PNG</span>
@@ -321,7 +316,7 @@ a.tb-btn { text-decoration: none; }
     </div>
     <div class="legend" id="legend">
       <span><span class="swatch"></span>12-month average</span>
-      <span><span class="swatch swatch-dash"></span>Monthly</span>
+      <span id="legend-monthly" hidden><span class="swatch swatch-dash"></span>Monthly</span>
     </div>
     <svg id="hero" role="img" aria-labelledby="trend-title hero-subtitle"></svg>
     <svg id="event-strip" role="group" aria-label="Events" hidden></svg>
@@ -347,41 +342,28 @@ a.tb-btn { text-decoration: none; }
         </button>
       </div>
     </div>
-    <div class="seg seg-period" role="group" aria-label="Columns shown">
-      <button type="button" data-period="p12" aria-pressed="true">Past 12 months</button>
-      <button type="button" data-period="pytd" aria-pressed="false">Year to date</button>
-    </div>
     <div class="table-wrap"><table class="cmp" id="cmp"></table></div>
     <p class="cmp-key"><span><span class="key-dot pos-bg"></span>Red: more concentrated than a year earlier</span><span><span class="key-dot neg-bg"></span>Green: less concentrated</span></p>
   </section>
 
-  <section class="card" id="target" aria-labelledby="tt-title">
-    <div class="card-head">
-      <div>
-        <h2 class="card-title" id="tt-title">Are Canada's domestic exports outside the US on pace to double by 2035?</h2>
-        <p class="card-sub" id="tt-sub">&mdash;</p>
-      </div>
-      <div class="controls">
-        <a class="tb-btn" id="tt-csv" href="/hhi/data/non_us_export_tracker.csv" download title="Download the tracker data as a CSV file">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>CSV</span>
-        </a>
-      </div>
-    </div>
-    <div class="tt-stats" aria-live="polite">
-      <div class="stat"><span class="stat-label" id="tt1-label">Actual</span><span class="stat-value" id="tt1-value">&mdash;</span><span class="stat-note" id="tt1-note"></span></div>
-      <div class="stat"><span class="stat-label">Required path</span><span class="stat-value" id="tt2-value">&mdash;</span><span class="stat-note" id="tt2-note"></span></div>
-      <div class="stat"><span class="stat-label" id="tt3-label">Gap</span><span class="stat-value" id="tt3-value">&mdash;</span><span class="stat-note" id="tt3-note"></span></div>
-    </div>
-    <div class="legend">
-      <span><span class="swatch"></span>Actual (12-month total)</span>
-      <span><span class="swatch swatch-path"></span>Required path to double by 2035</span>
-    </div>
-    <svg id="tt-chart" role="img" aria-labelledby="tt-title tt-sub"></svg>
-    <div class="hero-tooltip" id="tt-tooltip"></div>
-    <p class="tt-note">Domestic exports of goods only. Each point is a 12-month total, indexed so that 2024 = 100. The federal goal also covers services. <a href="/hhi/methodology/#tracking-the-goal-to-double-non-us-exports">How it is measured</a></p>
-    <p class="card-source">Source: Statistics Canada <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1210017501" target="_blank" rel="noopener">Table 12-10-0175-01</a> (domestic exports); Government of Canada, <a href="https://budget.canada.ca/2025/report-rapport/chap2-en.html" target="_blank" rel="noopener">Budget 2025</a>, Chart 2.1; TL Economic Intelligence calculations.</p>
-  </section>
+  <nav class="next" aria-label="Go further">
+    <a class="next-item next-note" id="next-note" href="/analysis/hhi/">
+      <span class="next-label" id="next-note-label">Latest analysis</span>
+      <span class="next-title" id="next-note-title">Read our notes on what moved the index</span>
+    </a>
+    <a class="next-item" href="/hhi/data/">
+      <span class="next-label">Data</span>
+      <span class="next-title">Download the full dataset</span>
+    </a>
+    <a class="next-item" href="/hhi/methodology/">
+      <span class="next-label">Methodology</span>
+      <span class="next-title">How the index is measured</span>
+    </a>
+    <a class="next-item" href="/hhi/tracker/">
+      <span class="next-label">2035 tracker</span>
+      <span class="next-title">Are non-US exports on pace to double?</span>
+    </a>
+  </nav>
 
 </main>
 
@@ -426,9 +408,9 @@ const state = {
   product: 'Total',
   partner: 'all',
   window: 120,          // months shown on the trend chart; 0 = since 1997
-  events: true,         // event overlays start on: they are much of the chart's context
+  monthly: false,       // the monthly line is optional: the 12-month average carries the trend
+  events: false,        // event overlays are one click away; off keeps the first view simple
   by: 'product',        // comparison table rows: 'product' or 'geo'
-  period: 'p12',        // on phones the table shows one column pair: 'p12' or 'pytd'
   sortKey: 'ma',
   sortDir: -1,
 };
@@ -581,9 +563,6 @@ function renderStats() {
   note2.textContent = pct == null ? 'No comparison available'
     : signed(pct, 1) + '%, ' + (pct > 0.5 ? 'more concentrated' : pct < -0.5 ? 'less concentrated' : 'little changed');
 
-  setText('s3-value', v == null ? '—' : (1 / v).toFixed(1));
-  setText('s3-note', v == null ? '' : 'Same HHI as exports split evenly across ' + (1 / v).toFixed(1) + ' markets');
-
   const other = state.partner === 'all' ? 'exus' : 'all';
   const maO = getSeries(state.geo, state.product, other), vO = reading(maO, REF_MI);
   setText('s4-label', other === 'exus' ? 'Excluding the US' : 'Including the US');
@@ -620,7 +599,7 @@ function renderHero() {
   const raw = getSeriesRaw(state.geo, state.product, state.partner);
 
   let lo = Infinity, hi = 0.1;
-  for (const ser of [raw, ma]) for (let mi = s; mi <= e; mi++) {
+  for (const ser of state.monthly ? [raw, ma] : [ma]) for (let mi = s; mi <= e; mi++) {
     const v = reading(ser, mi);
     if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
   }
@@ -683,8 +662,9 @@ function renderHero() {
     label(x0 + 4, sy(v) - 4, text, ink, {'font-size': 11});
   });
 
-  // Series: monthly (dashed, faint) under the 12-month average, which ends in a dot
-  if (raw) svg.appendChild(svgEl('path', {d: linePath(raw, s, e, sx, sy), fill: 'none', stroke: 'var(--line)', 'stroke-width': 1.1, opacity: 0.6, 'stroke-dasharray': '3,3'}));
+  // Series: monthly (dashed, faint, when shown) under the 12-month average, which ends in a dot
+  $('legend-monthly').hidden = !state.monthly;
+  if (raw && state.monthly) svg.appendChild(svgEl('path', {d: linePath(raw, s, e, sx, sy), fill: 'none', stroke: 'var(--line)', 'stroke-width': 1.1, opacity: 0.6, 'stroke-dasharray': '3,3'}));
   if (ma) {
     svg.appendChild(svgEl('path', {d: linePath(ma, s, e, sx, sy), fill: 'none', stroke: 'var(--line)', 'stroke-width': 2.5, 'stroke-linejoin': 'round'}));
     let last = e;
@@ -714,7 +694,7 @@ function showReadout(evt) {
   const t = (evt.clientX - box.left - x0) / (x1 - x0);
   if (t < 0 || t > 1) { hideReadout(); return; }
   const mi = Math.round(s + t * (e - s));
-  const v12 = reading(ma, mi), vRaw = reading(raw, mi);
+  const v12 = reading(ma, mi), vRaw = state.monthly ? reading(raw, mi) : null;
   if (v12 == null && vRaw == null) { hideReadout(); return; }
   const x = sx(mi), y = sy(v12 != null ? v12 : vRaw);
   guide.setAttribute('x1', x); guide.setAttribute('x2', x); guide.setAttribute('visibility', 'visible');
@@ -813,40 +793,19 @@ function renderEventStrip() {
 }
 
 // ── Comparison table: products or provinces, sortable ──────────
-const YTD = (function () {
-  const ref = DATA.dates[REF_MI], y = +ref.slice(0, 4), m = +ref.slice(5);
-  const cur = [], prev = [];
-  DATA.dates.forEach((d, mi) => {
-    if (+d.slice(5) > m) return;
-    if (+d.slice(0, 4) === y) cur.push(mi); else if (+d.slice(0, 4) === y - 1) prev.push(mi);
-  });
-  const range = yr => (m === 1 ? '' : 'Jan–') + MONTHS[m - 1].slice(0, 3) + ' ' + yr;
-  return {cur, prev, range: range(y), prevRange: range(y - 1)};
-})();
-
-function ytdAvg(ser, mis) {
-  let sum = 0, n = 0;
-  mis.forEach(mi => { const v = valueAt(ser, mi); if (v != null) { sum += v; n++; } });
-  return sum ? sum / n : null;
-}
-
 function rowFor(val, name, g, p) {
-  const ma = getSeries(g, p, state.partner), raw = getSeriesRaw(g, p, state.partner);
-  const v = reading(ma, REF_MI), ytd = raw && ytdAvg(raw, YTD.cur);
-  return {val, name, ma: v, yoy: pctChange(v, reading(ma, REF_MI - 12)),
-          ytd: ytd, ytdChg: pctChange(ytd, raw && ytdAvg(raw, YTD.prev))};
+  const ma = getSeries(g, p, state.partner), v = reading(ma, REF_MI);
+  return {val, name, ma: v, yoy: pctChange(v, reading(ma, REF_MI - 12))};
 }
 
 const CMP_COLS = [
   {key: 'name'},
-  {key: 'ma',     group: 'p12',  label: 'HHI, 12-month average', sub: () => refMonth(0, true)},
-  {key: 'yoy',    group: 'p12',  label: 'Change in HHI', sub: () => 'from ' + refMonth(12, true)},
-  {key: 'ytd',    group: 'pytd', label: 'Year to date', sub: () => YTD.range},
-  {key: 'ytdChg', group: 'pytd', label: 'Change in HHI', sub: () => 'from ' + YTD.prevRange},
-];   // group: the column pair a phone shows at a time (12-month figures or year to date)
+  {key: 'ma',  num: true, label: 'HHI, 12-month average', sub: () => refMonth(0, true)},
+  {key: 'yoy', num: true, label: 'Change in HHI', sub: () => 'from ' + refMonth(12, true)},
+];
 
-function pctCell(v, group) {
-  return '<td class="r num ' + group + ' ' + changeClass(v) + '">' + (v == null ? '—' : signed(v, 1) + '%') + '</td>';
+function pctCell(v) {
+  return '<td class="r num ' + changeClass(v) + '">' + (v == null ? '—' : signed(v, 1) + '%') + '</td>';
 }
 
 function rowHtml(r, selected) {
@@ -856,10 +815,8 @@ function rowHtml(r, selected) {
       + '<span class="sr-only"> (' + levelName(r.ma) + ')</span></span>';
   return '<tr data-val="' + r.val + '"' + (selected ? ' class="is-selected"' : '') + '>'
     + '<td><button type="button" class="row-btn"' + (selected ? ' aria-current="true"' : '') + '>' + r.name + '</button></td>'
-    + '<td class="r num p12">' + hhi + '</td>'
-    + pctCell(r.yoy, 'p12')
-    + '<td class="r num pytd">' + (r.ytd == null ? '—' : r.ytd.toFixed(2)) + '</td>'
-    + pctCell(r.ytdChg, 'pytd')
+    + '<td class="r num">' + hhi + '</td>'
+    + pctCell(r.yoy)
     + '</tr>';
 }
 
@@ -882,13 +839,12 @@ function renderCompare(focusKey) {
   const head = CMP_COLS.map(c => {
     const sort = c.key === k ? ' aria-sort="' + (dir < 0 ? 'descending' : 'ascending') + '"' : '';
     const label = c.label || (byProduct ? 'Product category' : 'Province');
-    return '<th scope="col"' + (c.group ? ' class="r ' + c.group + '"' : '') + sort + '><button type="button" data-key="' + c.key + '">'
+    return '<th scope="col"' + (c.num ? ' class="r"' : '') + sort + '><button type="button" data-key="' + c.key + '">'
       + '<span class="th-label">' + label + '</span>' + (c.sub ? '<span class="th-sub">' + c.sub() + '</span>' : '') + '</button></th>';
   }).join('');
   compareRows = [ref].concat(rows);   // for the CSV download
   const selected = byProduct ? state.product : state.geo;
   const t = $('cmp');
-  t.className = 'cmp show-' + state.period;
   t.innerHTML = '<thead><tr>' + head + '</tr></thead>'
     + '<tbody class="ref">' + rowHtml(ref, ref.val === selected) + '</tbody>'
     + '<tbody>' + rows.map(r => rowHtml(r, r.val === selected)).join('') + '</tbody>';
@@ -918,128 +874,14 @@ function initCompare() {
       $('stats').scrollIntoView({behavior: REDUCED_MOTION ? 'auto' : 'smooth', block: 'start'});
     }
   });
-  // Segmented switches: rows by product or province, and (on phones) which column pair to show
+  // Segmented switch: rows by product or province
   document.querySelectorAll('#compare .seg').forEach(seg => seg.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.by) state.by = b.dataset.by; else state.period = b.dataset.period;
+    state.by = b.dataset.by;
     seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     renderCompare();
   }));
-}
-
-// ── Non-US export target tracker ────────────────────────────────
-// Fixed view (Canada, all goods, domestic exports outside the US): it ignores the page filters.
-// DATA.tracker: index and sum12 ($B) run monthly from `start`; path, gap_pct and gap_billions from `path_start`.
-// Without DATA.tracker (page assembled before publish_dashboard.py ran) the card stays hidden.
-const TT = DATA.tracker;
-const ttChart = {};
-const ttOffset = ym => { const [y, m] = ym.split('-').map(Number), [y0, m0] = TT.start.split('-').map(Number); return (y - y0) * 12 + (m - m0); };
-const TT_P0 = TT ? ttOffset(TT.path_start) : 0;
-function ttMonth(i) { const t = +TT.start.slice(5) - 1 + i; return (+TT.start.slice(0, 4) + Math.floor(t / 12)) + '-' + String(t % 12 + 1).padStart(2, '0'); }
-function ttAt(key, i) { const o = i - TT_P0; return o >= 0 && o < TT[key].length ? TT[key][o] : null; }   // path and gap arrays
-const ON_PACE = 0.05;   // gaps within ±0.05% read as "on pace"
-
-// The sentence under the title answers its question in plain words.
-function renderTrackerStats() {
-  const i = TT.index.length - 1, month = monthLabel(ttMonth(i)), path = ttAt('path', i);
-  const pct = ttAt('gap_pct', i), bn = ttAt('gap_billions', i);
-  const ahead = pct > ON_PACE, behind = pct < -ON_PACE;
-  setText('tt-sub', (ahead ? 'Yes, so far. ' : behind ? 'Not yet. ' : 'Yes. ')
-    + 'In the 12 months to ' + month + ', domestic exports to countries other than the US were '
-    + (ahead || behind ? Math.abs(pct).toFixed(1) + '% ' + (ahead ? 'above' : 'below') + ' the required path.' : 'on the required path.'));
-  setText('tt1-label', '12 months to ' + monthLabel(ttMonth(i), true));
-  setText('tt1-value', TT.index[i].toFixed(1));
-  setText('tt1-note', '$' + TT.sum12[i].toFixed(1) + ' billion, ' + (TT.index[i] >= 100 ? 'up' : 'down') + ' from $' + TT.base_billions.toFixed(1) + ' billion in ' + TT.base_year);
-  setText('tt2-value', path.toFixed(1));
-  setText('tt2-note', TT.growth_pct.toFixed(1) + '% a year from ' + TT.base_year + ', reaching 200 in ' + TT.target_year);
-  setText('tt3-label', ahead ? 'Ahead of the path' : behind ? 'Behind the path' : 'On the path');
-  setText('tt3-value', signed(pct, 1) + '%');
-  setText('tt3-note', '12-month total about $' + Math.abs(bn).toFixed(1) + ' billion ' + (bn < 0 ? 'below' : 'above') + ' the path');
-}
-
-function renderTrackerChart() {
-  const svg = $('tt-chart');
-  const W = Math.round(svg.getBoundingClientRect().width) || 700;
-  const H = Math.round(svg.getBoundingClientRect().height) || 300;
-  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-  svg.innerHTML = '';
-  const n = TT.index.length, e = n - 1;
-  const vals = TT.index.concat(TT.path), lo = Math.min(...vals) - 2, hi = Math.max(...vals) + 2;
-  const step = [50, 25, 20, 10, 5].find(st => Math.ceil(hi / st) - Math.floor(lo / st) >= 3) || 5;   // largest round step giving 4+ ticks
-  const yMin = Math.floor(lo / step) * step, yMax = Math.ceil(hi / step) * step;
-  const x0 = M.left, x1 = W - M.right, y0 = M.top, y1 = H - M.bottom;
-  const sx = i => x0 + i / Math.max(1, e) * (x1 - x0);
-  const sy = v => y0 + (1 - (v - yMin) / (yMax - yMin)) * (y1 - y0);
-
-  for (let t = yMin; t <= yMax; t += step) {
-    svg.appendChild(svgEl('line', {x1: x0, y1: sy(t), x2: x1, y2: sy(t), stroke: t === 100 ? 'var(--border-2)' : 'var(--border)', 'stroke-width': 1}));
-    svg.appendChild(svgEl('text', {x: x0 - 6, y: sy(t) + 4, 'font-size': 11, fill: 'var(--text-3)', 'text-anchor': 'end'}, t));
-  }
-  const years = [];
-  for (let i = 0; i <= e; i++) if (ttMonth(i).endsWith('-01')) years.push(i);
-  const stride = Math.ceil(years.length / Math.max(2, Math.floor((x1 - x0) / 56)));
-  years.forEach((i, k) => {
-    if (k % stride === 0) svg.appendChild(svgEl('text', {x: sx(i), y: H - 6, 'font-size': 11, fill: 'var(--text-3)', 'text-anchor': 'middle'}, ttMonth(i).slice(0, 4)));
-  });
-  svg.appendChild(svgEl('text', {x: x0 + 4, y: sy(100) - 5, 'font-size': 11, 'font-weight': 600, fill: 'var(--text-3)',
-    stroke: 'var(--card)', 'stroke-width': 3, 'stroke-linejoin': 'round', 'paint-order': 'stroke'}, '2024 = 100'));
-
-  const line = (from, to, get) => { let d = ''; for (let i = from; i <= to; i++) d += (i === from ? 'M' : 'L') + sx(i).toFixed(1) + ',' + sy(get(i)).toFixed(1); return d; };
-  svg.appendChild(svgEl('path', {d: line(TT_P0, e, i => ttAt('path', i)), fill: 'none', stroke: 'var(--text-2)', 'stroke-width': 2, 'stroke-dasharray': '5,4'}));
-  svg.appendChild(svgEl('path', {d: line(0, e, i => TT.index[i]), fill: 'none', stroke: 'var(--line)', 'stroke-width': 2.5, 'stroke-linejoin': 'round'}));
-  svg.appendChild(svgEl('circle', {cx: sx(e), cy: sy(TT.index[e]), r: 4, fill: 'var(--line)'}));
-
-  const guide = svgEl('line', {y1: y0, y2: y1, stroke: 'var(--text-3)', 'stroke-width': 1, 'stroke-dasharray': '2,2', visibility: 'hidden'});
-  const dot = svgEl('circle', {r: 4, fill: 'var(--line)', stroke: 'var(--card)', 'stroke-width': 2, visibility: 'hidden'});
-  svg.append(guide, dot);
-  Object.assign(ttChart, {W, e, x0, x1, sx, sy, guide, dot});
-}
-
-function showTrackerReadout(evt) {
-  const {e, x0, x1, sx, sy, guide, dot} = ttChart;
-  const box = $('tt-chart').getBoundingClientRect();
-  const t = (evt.clientX - box.left - x0) / (x1 - x0);
-  if (t < 0 || t > 1) { hideTrackerReadout(); return; }
-  const i = Math.round(t * e), x = sx(i), y = sy(TT.index[i]);
-  guide.setAttribute('x1', x); guide.setAttribute('x2', x); guide.setAttribute('visibility', 'visible');
-  dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.setAttribute('visibility', 'visible');
-
-  const row = (label, value) => '<div class="ht-row"><span>' + label + '</span><strong>' + value + '</strong></div>';
-  const path = ttAt('path', i), pct = ttAt('gap_pct', i);
-  const tip = $('tt-tooltip');
-  tip.innerHTML = '<div class="ht-month">12 months to ' + monthLabel(ttMonth(i)) + '</div>'
-    + row('Domestic exports, 12 months', '$' + TT.sum12[i].toFixed(1) + 'B')
-    + row('Index (2024 = 100)', TT.index[i].toFixed(1))
-    + (path != null ? row('Required path', path.toFixed(1)) : '')
-    + (pct != null && i > TT_P0 ? row('Gap', signed(pct, 1) + '%') : '');
-  tip.style.display = 'block';
-
-  const card = $('target').getBoundingClientRect();
-  const px = box.left - card.left + x, py = box.top - card.top + y;
-  const w = tip.offsetWidth, h = tip.offsetHeight;
-  tip.style.left = (px + 14 + w > card.width - 8 ? Math.max(8, px - 14 - w) : px + 14) + 'px';
-  tip.style.top = (py - h - 10 < 8 ? py + 14 : py - h - 10) + 'px';
-}
-
-function hideTrackerReadout() {
-  $('tt-tooltip').style.display = 'none';
-  if (ttChart.guide) { ttChart.guide.setAttribute('visibility', 'hidden'); ttChart.dot.setAttribute('visibility', 'hidden'); }
-}
-
-function initTracker() {
-  if (!TT) { $('target').hidden = true; return; }
-  const chartEl = $('tt-chart');
-  chartEl.setAttribute('font-family', getComputedStyle(document.body).fontFamily);
-  chartEl.addEventListener('pointermove', showTrackerReadout);
-  chartEl.addEventListener('pointerdown', showTrackerReadout);
-  chartEl.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTrackerReadout(); });
-  document.addEventListener('pointerdown', e => { if (!chartEl.contains(e.target)) hideTrackerReadout(); });
-  new ResizeObserver(() => {
-    if (Math.round(chartEl.getBoundingClientRect().width) !== ttChart.W) renderTrackerChart();
-  }).observe(chartEl);
-  renderTrackerStats();
-  renderTrackerChart();
 }
 
 // ── View in the URL (?geo=ON&product=Energy&partner=exus&window=0) ──
@@ -1066,7 +908,6 @@ function shareUrl() { return SITE + viewQuery(); }
 
 function syncUrl() {
   history.replaceState(null, '', location.pathname + viewQuery());
-  $('share-li').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(shareUrl());
 }
 
 // Copies the link to this view: the Clipboard API, then the older copy command. Always says what
@@ -1105,10 +946,9 @@ function downloadTableCsv() {
   const text = v => '"' + String(v).replace(/"/g, '""') + '"';
   const num = (v, dp) => (v == null ? '' : v.toFixed(dp));   // HHI to 4 decimals (as in the dataset), % changes to 2
   const header = [byProduct ? 'Product category' : 'Province',
-    'HHI, 12-month average (' + refMonth(0, true) + ')', 'Change in HHI from ' + refMonth(12, true) + ' (%)',
-    'Year-to-date HHI (' + YTD.range + ')', 'Change in HHI from ' + YTD.prevRange + ' (%)'];
+    'HHI, 12-month average (' + refMonth(0, true) + ')', 'Change in HHI from ' + refMonth(12, true) + ' (%)'];
   const lines = [header.map(text).join(',')].concat(compareRows.map(r =>
-    [text(r.name), num(r.ma, 4), num(r.yoy, 2), num(r.ytd, 4), num(r.ytdChg, 2)].join(',')));
+    [text(r.name), num(r.ma, 4), num(r.yoy, 2)].join(',')));
   const scope = byProduct ? state.geo : state.product;
   const name = ['canada-hhi', byProduct ? 'products' : 'provinces', scope, state.partner, DATA.dates[REF_MI]].join('-')
     .toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.csv';
@@ -1119,18 +959,20 @@ function downloadTableCsv() {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-// Newest published analysis for this product; the card stays hidden if there is none.
+// The closing row's first link points at the newest published analysis; without one it keeps the analysis page.
 function renderLatestAnalysis() {
   fetch('/analysis/hhi/latest.json')
     .then(r => (r.ok ? r.json() : null))
     .then(n => {
       if (!n) return;
-      const card = $('analysis-card');
-      setText('analysis-eyebrow', 'Latest analysis · ' + n.label);
-      setText('analysis-title', n.title + (n.external ? ' ↗' : ' →'));
+      const card = $('next-note');
+      setText('next-note-label', 'Latest analysis · ' + n.label);
+      setText('next-note-title', n.title);
       card.href = n.url;
-      if (n.external) card.rel = 'noopener';
-      card.hidden = false;
+      if (n.external) {
+        card.rel = 'noopener';
+        card.querySelector('.next-title').insertAdjacentHTML('beforeend', '<span aria-hidden="true"> ↗</span><span class="sr-only"> (on Substack)</span>');
+      }
     })
     .catch(() => {});
 }
@@ -1182,9 +1024,10 @@ function init() {
   $('f-product').addEventListener('change', e => { state.product = e.target.value; renderAll(); });
   $('f-partner').addEventListener('change', e => { state.partner = e.target.value; renderAll(); });
   $('f-window').addEventListener('change', e => { state.window = +e.target.value; renderHero(); syncUrl(); });
+  $('f-monthly').addEventListener('change', e => { state.monthly = e.target.checked; renderHero(); });
   $('f-events').addEventListener('change', e => { state.events = e.target.checked; renderHero(); });
   $('share-copy').addEventListener('click', copyShareLink);
-  // The fourth summary tile is a shortcut to the other partner view
+  // The last summary tile is a shortcut to the other partner view
   $('stat-other').addEventListener('click', () => {
     state.partner = state.partner === 'all' ? 'exus' : 'all';
     $('f-partner').value = state.partner;
@@ -1222,7 +1065,6 @@ function init() {
   }).observe(hero);
 
   initCompare();
-  initTracker();
   renderAll();
   renderLatestAnalysis();
 }

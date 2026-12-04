@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canadian Export Concentration: 2035 tracker | TL Economic Intelligence</title>
+<meta name="description" content="Are Canada's domestic exports outside the United States on pace to double by 2035? Monthly 12-month totals, indexed to 2024, against the path to double.">
+<meta name="author" content="TL Economic Intelligence">
+<link rel="canonical" href="https://tleconomicintel.com/hhi/tracker/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Canadian Export Concentration: 2035 tracker">
+<meta property="og:description" content="Are Canada's domestic exports outside the US on pace to double by 2035? Updated monthly. By TL Economic Intelligence.">
+<meta property="og:url" content="https://tleconomicintel.com/hhi/tracker/">
+<meta property="og:image" content="https://tleconomicintel.com/hhi/og-image.png">
+<meta property="og:site_name" content="TL Economic Intelligence">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tleconomicintel.com/hhi/og-image.png">
+
+
+<!-- tl-chrome:head -->
+<link rel="stylesheet" href="/assets/chrome.css?v=cfd5211c">
+<link rel="icon" type="image/png" href="/assets/logo.png">
+<!-- /tl-chrome:head -->
+
+<style>
+:root {
+  --navy: #1B3A6B;
+  --page: #F4F2EC;
+  --card: #FFFDF9;
+  --card-soft: #F7F6F0;
+  --text-1: #14181F;
+  --text-2: #4C5562;
+  --text-3: #666D7A;
+  --link: #2D5293;
+  --info-bg: #E8EEF7;
+  --pos: #A32D2D;          /* more concentrated */
+  --neg: #0F6E56;          /* less concentrated */
+  --line: #2D5293;
+  --track: #ECE9E1;
+  --border: rgba(60,45,20,0.12);
+  --border-2: rgba(60,45,20,0.26);
+  --shadow: 0 1px 2px rgba(60,45,20,0.04), 0 6px 20px -10px rgba(60,45,20,0.12);
+  --band-l: #5BA59A;
+  --band-m: #E8B470;
+  --band-h: #C75A35;
+  /* Text-safe inks (4.5:1 or better on the card) for chart labels; the fills above stay decorative */
+  --band-l-ink: #2F7A6E;
+  --band-h-ink: #A8452A;
+  --ev-shock: #8A5A0B;
+  --ev-agreement: #0F6E56;
+  --ev-friction: #9A3D1F;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0E1218;
+    --card: #161B24;
+    --card-soft: #1A1F29;
+    --text-1: #ECEDEF;
+    --text-2: #A6ADBA;
+    --text-3: #8A92A0;
+    --link: #8FB3E8;
+    --info-bg: #14304F;
+    --pos: #F08A89;
+    --neg: #5DCAA5;
+    --line: #8FB3E8;
+    --track: #252C38;
+    --border: rgba(255,255,255,0.12);
+    --border-2: rgba(255,255,255,0.24);
+    --shadow: none;
+    --band-l-ink: #7CC4B8;
+    --band-h-ink: #EE8C6B;
+    --ev-shock: #E0A94A;
+    --ev-agreement: #5DCAA5;
+    --ev-friction: #EE8C6B;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--text-1); font-family: var(--font-sans); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: var(--link); }
+button, select { font: inherit; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+[hidden] { display: none !important; }
+p { text-wrap: pretty; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { max-width: var(--tl-page-max); margin: 0 auto; padding: 36px var(--tl-gutter) 8px; }
+
+/* Heading */
+.page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; margin-bottom: 18px; }
+.page-title { font-family: var(--font-serif); font-size: 34px; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+.page-lede { max-width: 780px; margin: 0 0 8px; font-size: 18px; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
+.page-meta { margin: 0; font-size: 13px; color: var(--text-3); }
+.copy-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; border: 1px solid var(--border); background: var(--card); color: var(--text-2); cursor: pointer; transition: color 0.15s, border-color 0.15s; }
+.copy-btn { padding: 0 14px; border-radius: 17px; font-size: 13px; font-weight: 600; }
+.copy-btn:hover { color: var(--text-1); border-color: var(--border-2); }
+.copy-btn.copied { color: var(--neg); border-color: var(--neg); }
+
+
+/* View filters */
+.filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; gap: 10px; margin-bottom: 14px; }
+.f-share { display: flex; align-items: center; height: 38px; }
+.filters label { display: block; font-size: 12.5px; font-weight: 600; color: var(--text-2); margin: 0 0 4px 2px; }
+select { width: 100%; padding: 8px 10px; font-size: 14px; border: 1px solid var(--border-2); border-radius: 8px; background: var(--card); color: var(--text-1); cursor: pointer; }
+
+/* The three figures that answer the page's question */
+#stats { scroll-margin-top: 96px; }   /* clears the sticky header when a table row brings it into view */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+/* Each tile spans three rows of the shared grid, so labels, figures and notes line up across a row */
+.stat { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 2px; align-content: start; min-width: 0; padding: 16px 18px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+.stat:first-child { border-top: 3px solid var(--navy); }
+.stat-label { font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+.stat-value { font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.stat-note { font-size: 12.5px; color: var(--text-3); }
+.stat-switch { font: inherit; text-align: left; color: inherit; cursor: pointer; transition: border-color 0.15s; }
+.stat-switch:hover { border-color: var(--link); }
+.stat-switch .stat-label::after { content: " \2192"; color: var(--link); }
+.scale-note { font-size: 13px; color: var(--text-3); margin: 10px 2px 24px; }
+.pos { color: var(--pos); }
+.neg { color: var(--neg); }
+.flat { color: var(--text-3); }
+
+/* Cards */
+.card { position: relative; margin-bottom: 18px; padding: 22px 24px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px 20px; margin-bottom: 10px; }
+.card-title { font-family: var(--font-serif); font-size: 20px; line-height: 1.3; margin: 0; }
+.card-sub { margin: 2px 0 0; font-size: 13px; color: var(--text-2); }
+.card-source { margin: 10px 0 0; font-size: 12px; color: var(--text-3); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.controls select { width: auto; padding: 5px 8px; font-size: 13px; }
+.check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text-2); cursor: pointer; }
+
+/* Trend chart: drawn at its on-screen size, so text is never stretched */
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin: 0 0 6px; font-size: 12px; color: var(--text-2); }
+.swatch { display: inline-block; width: 16px; margin-right: 6px; vertical-align: middle; border-top: 2.5px solid var(--line); }
+.swatch-dash { border-top: 1.5px dashed var(--line); }
+.swatch-ev { width: 10px; height: 10px; border: 0; border-radius: 2px; }
+.legend-hint { color: var(--text-3); }
+.swatch-path { border-top: 2px dashed var(--text-2); }
+.tt-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 16px; }
+.tt-stats .stat { background: var(--card-soft); box-shadow: none; }
+#tt-chart { display: block; width: 100%; height: clamp(220px, 28vw, 380px); touch-action: pan-y; }
+.tt-note { margin: 12px 0 0; font-size: 13px; line-height: 1.6; color: var(--text-2); }
+a.tb-btn { text-decoration: none; }
+#hero { display: block; width: 100%; height: clamp(240px, 32vw, 460px); touch-action: pan-y; }
+#event-strip { display: block; width: 100%; height: 84px; margin-top: 6px; }
+#event-strip .ev { cursor: pointer; outline: none; }
+#event-strip .ev:hover rect.ev-bar, #event-strip .ev:focus-visible rect.ev-bar { opacity: 0.32; }
+#event-strip .ev:focus-visible rect.ev-hit { stroke: var(--link); stroke-width: 2; }
+.event-desc { margin: 10px 0 0; padding: 10px 14px; border-radius: 8px; background: var(--card-soft); font-size: 13px; line-height: 1.6; color: var(--text-2); }
+.hero-tooltip { position: absolute; z-index: 5; display: none; pointer-events: none; padding: 8px 10px; border-radius: 8px; background: var(--navy); color: #FFFFFF; font-size: 12px; line-height: 1.5; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+.hero-tooltip .ht-month { font-weight: 700; margin-bottom: 2px; }
+.hero-tooltip .ht-row { display: flex; justify-content: space-between; gap: 16px; }
+.hero-tooltip .ht-row span { opacity: 0.8; }
+.tb-btn { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 11px; border: 1px solid var(--border-2); border-radius: 15px; background: var(--card); color: var(--text-2); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.tb-btn:hover { color: var(--text-1); border-color: var(--text-3); }
+
+/* Comparison table */
+.seg { display: inline-flex; padding: 2px; border: 1px solid var(--border-2); border-radius: 999px; }
+.seg button { padding: 6px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--text-2); font-size: 13px; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+.seg button[aria-pressed="true"] { background: var(--navy); color: #FFFFFF; }
+.table-wrap { overflow-x: auto; margin: 0 -4px; }
+.cmp { width: 100%; border-collapse: collapse; font-size: 14px; }
+.cmp th, .cmp td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+.cmp th { vertical-align: bottom; font-size: 12px; font-weight: 600; color: var(--text-2); }
+.cmp th button { padding: 0; border: 0; background: none; color: inherit; text-align: inherit; cursor: pointer; }
+.cmp th button:hover .th-label { color: var(--text-1); }
+/* Sort arrows sit on the side of the label nearest the column's edge */
+.cmp th:not(.r) .th-label::after, .cmp th.r .th-label::before { content: "\2195"; opacity: 0.35; }
+.cmp th:not(.r) .th-label::after { margin-left: 3px; }
+.cmp th.r .th-label::before { margin-right: 3px; }
+.cmp th:not(.r)[aria-sort="descending"] .th-label::after, .cmp th.r[aria-sort="descending"] .th-label::before { content: "\2193"; opacity: 1; }
+.cmp th:not(.r)[aria-sort="ascending"] .th-label::after, .cmp th.r[aria-sort="ascending"] .th-label::before { content: "\2191"; opacity: 1; }
+.cmp .th-sub { display: block; font-weight: 400; color: var(--text-3); }
+.cmp .r { text-align: right; }
+.cmp td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cmp tbody tr { cursor: pointer; transition: background-color 0.12s; }
+.cmp tbody tr:hover { background: var(--card-soft); }
+.cmp tr.is-selected, .cmp tr.is-selected:hover { background: var(--info-bg); }
+.cmp .row-btn { padding: 0; border: 0; background: none; color: var(--text-1); text-align: left; cursor: pointer; }
+.cmp tr.is-selected .row-btn { font-weight: 700; }
+.cmp tbody.ref td { font-weight: 600; border-bottom-color: var(--border-2); }
+.cmp-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 12px 2px 0; font-size: 12.5px; color: var(--text-3); }
+.cmp-key > span { display: inline-flex; align-items: center; gap: 7px; }   /* a dot never parts from its words */
+.key-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.pos-bg { background: var(--pos); }
+.neg-bg { background: var(--neg); }
+.hhi-cell { display: inline-flex; align-items: center; gap: 10px; }
+.bar-track { width: 96px; height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
+.bar-fill { display: block; height: 100%; border-radius: 4px; }
+
+/* Closing row: where to go next */
+.next { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 6px 0 28px; }
+.next-item { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 14px 16px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; color: var(--text-1); text-decoration: none; transition: border-color 0.15s; }
+.next-item:hover { border-color: var(--link); }
+.next-label { font-size: 12.5px; font-weight: 600; color: var(--link); }
+.next-title { font-family: var(--font-serif); font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+.next-item:hover .next-title { color: var(--link); text-decoration: underline; }
+.next-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 760px) {
+  .wrap { padding-top: 22px; }
+  .page-title { font-size: 26px; }
+  .page-lede { font-size: 16px; }
+  .next { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-value { font-size: 26px; }
+  .card { padding: 18px 16px; }
+}
+@media (max-width: 560px) {
+  .tt-stats { grid-template-columns: minmax(0, 1fr); }
+  .filters { grid-template-columns: 1fr 1fr; grid-template-areas: "geo partner" "product product" "share share"; }
+  .f-share { grid-area: share; height: auto; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats .stat:first-child { grid-column: 1 / -1; }
+  .next { grid-template-columns: minmax(0, 1fr); }
+  .f-geo { grid-area: geo; }
+  .f-product { grid-area: product; }
+  .f-partner { grid-area: partner; }
+  .bar-track { display: none; }
+  .table-wrap { margin: 0; }
+  .cmp { font-size: 13px; }
+  .cmp th { font-size: 11.5px; }
+  .cmp th, .cmp td { padding: 8px 4px; }
+  #compare { padding: 14px 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- tl-chrome:header -->
+<a class="tl-skip" href="#content">Skip to content</a>
+<header class="tl-header">
+  <div class="tl-header-inner">
+    <a class="tl-brand" href="/">
+      <img class="tl-logo" src="/assets/logo.png" alt="" width="44" height="44">
+      <span>
+        <span class="tl-brand-name">TL Economic Intelligence</span>
+        <span class="tl-brand-tagline">Wherever the evidence leads.</span>
+      </span>
+    </a>
+    <nav class="tl-nav" aria-label="Site">
+      <a class="tl-tab" href="/products/" aria-current="true">Data tools</a>
+      <a class="tl-tab" href="/analysis/">Analysis</a>
+      <a class="tl-subscribe" href="https://tleconomicintel.substack.com/subscribe">Subscribe<span class="tl-ext" aria-hidden="true">&#8599;</span><span class="tl-sr"> (on Substack)</span></a>
+    </nav>
+  </div>
+</header>
+
+<nav class="tl-product-bar" aria-label="Canadian Export Concentration">
+  <div class="tl-product-bar-inner">
+    <a class="tl-product-name" href="/hhi/">Canadian Export Concentration</a>
+    <div class="tl-product-tabs">
+      <a href="/hhi/">Dashboard</a>
+      <a href="/hhi/tracker/" aria-current="page">2035 tracker</a>
+      <a href="/analysis/hhi/">Analysis</a>
+    </div>
+  </div>
+</nav>
+<!-- /tl-chrome:header -->
+
+<main class="wrap" id="content">
+
+  <div class="page-head">
+    <div>
+      <h1 class="page-title" id="tt-title">Are Canada's domestic exports outside the US on pace to double by 2035?</h1>
+      <p class="page-lede" id="tt-sub"></p>
+      <p class="page-meta"><span id="latest-data">Data to &mdash;</span> &middot; <span id="pub-date">Updated &mdash;</span></p>
+    </div>
+  </div>
+
+  <section class="card" id="target" aria-labelledby="tt-card-title">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title" id="tt-card-title">Domestic exports outside the US against the path to double</h2>
+        <p class="card-sub">Canada · All goods · 12-month totals, indexed so that 2024 = 100.</p>
+      </div>
+      <div class="controls">
+        <a class="tb-btn" id="tt-csv" href="/hhi/data/non_us_export_tracker.csv" download title="Download the tracker data as a CSV file">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>CSV</span>
+        </a>
+      </div>
+    </div>
+    <div class="tt-stats" aria-live="polite">
+      <div class="stat"><span class="stat-label" id="tt1-label">Actual</span><span class="stat-value" id="tt1-value">&mdash;</span><span class="stat-note" id="tt1-note"></span></div>
+      <div class="stat"><span class="stat-label">Required path</span><span class="stat-value" id="tt2-value">&mdash;</span><span class="stat-note" id="tt2-note"></span></div>
+      <div class="stat"><span class="stat-label" id="tt3-label">Gap</span><span class="stat-value" id="tt3-value">&mdash;</span><span class="stat-note" id="tt3-note"></span></div>
+    </div>
+    <div class="legend">
+      <span><span class="swatch"></span>Actual (12-month total)</span>
+      <span><span class="swatch swatch-path"></span>Required path to double by 2035</span>
+    </div>
+    <svg id="tt-chart" role="img" aria-labelledby="tt-card-title tt-sub"></svg>
+    <div class="hero-tooltip" id="tt-tooltip"></div>
+    <p class="tt-note">Domestic exports of goods only. Each point is a 12-month total, indexed so that 2024 = 100. The federal goal also covers services. <a href="/hhi/methodology/#tracking-the-goal-to-double-non-us-exports">How it is measured</a></p>
+    <p class="card-source">Source: Statistics Canada <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1210017501" target="_blank" rel="noopener">Table 12-10-0175-01</a> (domestic exports); Government of Canada, <a href="https://budget.canada.ca/2025/report-rapport/chap2-en.html" target="_blank" rel="noopener">Budget 2025</a>, Chart 2.1; TL Economic Intelligence calculations.</p>
+  </section>
+
+  <nav class="next next-3" aria-label="Go further">
+    <a class="next-item" href="/hhi/">
+      <span class="next-label">Dashboard</span>
+      <span class="next-title">How concentrated are Canada's exports?</span>
+    </a>
+    <a class="next-item" href="/hhi/data/">
+      <span class="next-label">Data</span>
+      <span class="next-title">Download the full dataset</span>
+    </a>
+    <a class="next-item" href="/hhi/methodology/#tracking-the-goal-to-double-non-us-exports">
+      <span class="next-label">Methodology</span>
+      <span class="next-title">How the tracker is measured</span>
+    </a>
+  </nav>
+
+</main>
+
+<!-- tl-chrome:footer -->
+<footer class="tl-footer">
+  <div class="tl-footer-inner">
+    <div class="tl-footer-top">
+      <img class="tl-footer-logo" src="/assets/logo.png" alt="" width="36" height="36">
+      <span class="tl-footer-name">TL Economic Intelligence</span>
+      <span class="tl-footer-tagline">Wherever the evidence leads.</span>
+    </div>
+    <div class="tl-footer-grid">
+      <div>
+        <p class="tl-footer-h">About</p>
+        <p>Open data and research on the Canadian economy.</p>
+      </div>
+      <div>
+        <p class="tl-footer-h">Explore</p>
+        <a href="/products/">Data tools</a>
+        <a href="/analysis/">Analysis</a>
+        <a href="https://tleconomicintel.substack.com/subscribe">Subscribe<span class="tl-ext" aria-hidden="true">&#8599;</span><span class="tl-sr"> (on Substack)</span></a>
+      </div>
+      <div>
+        <p class="tl-footer-h">Contact</p>
+        <a href="mailto:info@tleconomicintel.com">info@tleconomicintel.com</a>
+        <a href="https://www.linkedin.com/company/tl-economic-intelligence/">LinkedIn</a>
+      </div>
+    </div>
+    <div class="tl-footer-bottom">
+      <span>&copy; 2026 TL Economic Intelligence</span>
+      <span>Our data are licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="license"><span class="tl-nowrap">CC BY 4.0</span></a></span>
+    </div>
+  </div>
+</footer>
+<!-- /tl-chrome:footer -->
+
+<script>
+const DATA = {"tracker":{"start":"2019-01","index":[80.2,80.2,80.0,80.1,80.9,80.3,80.1,80.0,79.6,79.0,78.8,79.0,78.6,78.7,78.0,76.9,75.2,75.0,74.8,74.0,74.2,74.6,75.1,75.8,76.8,77.2,78.8,80.2,81.4,82.6,83.0,84.2,84.6,85.3,85.1,84.8,84.1,85.1,85.6,86.2,89.2,90.5,92.1,93.3,95.1,96.7,98.7,100.3,102.3,102.8,103.7,104.1,101.8,100.0,98.3,97.5,96.5,95.8,94.5,94.1,92.8,93.4,92.9,93.2,93.0,94.6,95.7,96.8,97.3,98.7,99.4,100.0,101.2,99.8,101.3,102.5,105.4,106.8,107.7,107.6,109.3,111.5,113.9,116.5,118.4,122.2,125.6,128.4,130.4,133.8,138.3,141.8,143.9],"sum12":[140.3,140.3,140.0,140.2,141.6,140.5,140.2,140.0,139.2,138.2,137.9,138.2,137.5,137.7,136.5,134.6,131.7,131.2,130.8,129.6,129.9,130.6,131.5,132.6,134.4,135.2,138.0,140.4,142.4,144.6,145.2,147.4,148.1,149.2,149.0,148.4,147.2,149.0,149.9,150.8,156.2,158.3,161.3,163.3,166.5,169.2,172.8,175.6,179.1,180.0,181.4,182.2,178.1,175.0,172.0,170.6,168.9,167.6,165.4,164.8,162.4,163.5,162.5,163.1,162.8,165.6,167.4,169.5,170.2,172.8,174.0,175.0,177.0,174.7,177.3,179.5,184.5,186.9,188.4,188.4,191.3,195.1,199.3,203.8,207.2,213.9,219.8,224.8,228.2,234.2,242.1,248.2,251.9],"path_start":"2024-12","path":[100.0,100.5,101.1,101.6,102.1,102.7,103.2,103.7,104.3,104.8,105.4,106.0,106.5,107.1,107.6,108.2,108.8,109.3,109.9,110.5,111.1,111.7],"gap_pct":[0.0,0.6,-1.2,-0.3,0.4,2.7,3.5,3.8,3.2,4.3,5.8,7.5,9.3,10.6,13.6,16.1,18.1,19.3,21.8,25.2,27.7,28.9],"gap_billions":[0.0,1.1,-2.1,-0.5,0.7,4.9,6.3,6.9,5.8,7.9,10.7,13.9,17.4,19.9,25.6,30.5,34.4,36.9,41.9,48.7,53.8,56.5],"base_billions":175.0,"base_year":2024,"target_year":2035,"growth_pct":6.5,"file":"data/non_us_export_tracker.csv"},"updated":"2026-11-04"};
+
+// The 2035 tracker page (/hhi/tracker/). DATA holds only {tracker, updated}; build_analysis.py
+// copies DATA.tracker from the dashboard page on every build, so the two pages always match.
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function monthLabel(ym, short) { const name = MONTHS[+ym.slice(5) - 1]; return (short ? name.slice(0, 3) : name) + ' ' + ym.slice(0, 4); }
+function signed(v, digits) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(digits); }
+function $(id) { return document.getElementById(id); }
+function setText(id, text) { $(id).textContent = text; }
+function svgEl(tag, attrs, text) {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  return e;
+}
+const M = {left: 40, right: 12, top: 12, bottom: 24};
+
+// ── Non-US export target tracker ────────────────────────────────
+// Fixed view: Canada, all goods, domestic exports outside the US.
+// DATA.tracker: index and sum12 ($B) run monthly from `start`; path, gap_pct and gap_billions from `path_start`.
+// Without DATA.tracker (page assembled before build_analysis.py ran) the card stays hidden.
+const TT = DATA.tracker;
+const ttChart = {};
+const ttOffset = ym => { const [y, m] = ym.split('-').map(Number), [y0, m0] = TT.start.split('-').map(Number); return (y - y0) * 12 + (m - m0); };
+const TT_P0 = TT ? ttOffset(TT.path_start) : 0;
+function ttMonth(i) { const t = +TT.start.slice(5) - 1 + i; return (+TT.start.slice(0, 4) + Math.floor(t / 12)) + '-' + String(t % 12 + 1).padStart(2, '0'); }
+function ttAt(key, i) { const o = i - TT_P0; return o >= 0 && o < TT[key].length ? TT[key][o] : null; }   // path and gap arrays
+const ON_PACE = 0.05;   // gaps within ±0.05% read as "on pace"
+
+// The sentence under the title answers its question in plain words.
+function renderTrackerStats() {
+  const i = TT.index.length - 1, month = monthLabel(ttMonth(i)), path = ttAt('path', i);
+  const pct = ttAt('gap_pct', i), bn = ttAt('gap_billions', i);
+  const ahead = pct > ON_PACE, behind = pct < -ON_PACE;
+  setText('tt-sub', (ahead ? 'Yes, so far. ' : behind ? 'Not yet. ' : 'Yes. ')
+    + 'In the 12 months to ' + month + ', domestic exports to countries other than the US were '
+    + (ahead || behind ? Math.abs(pct).toFixed(1) + '% ' + (ahead ? 'above' : 'below') + ' the required path.' : 'on the required path.'));
+  setText('tt1-label', '12 months to ' + monthLabel(ttMonth(i), true));
+  setText('tt1-value', TT.index[i].toFixed(1));
+  setText('tt1-note', '$' + TT.sum12[i].toFixed(1) + ' billion, ' + (TT.index[i] >= 100 ? 'up' : 'down') + ' from $' + TT.base_billions.toFixed(1) + ' billion in ' + TT.base_year);
+  setText('tt2-value', path.toFixed(1));
+  setText('tt2-note', TT.growth_pct.toFixed(1) + '% a year from ' + TT.base_year + ', reaching 200 in ' + TT.target_year);
+  setText('tt3-label', ahead ? 'Ahead of the path' : behind ? 'Behind the path' : 'On the path');
+  setText('tt3-value', signed(pct, 1) + '%');
+  setText('tt3-note', '12-month total about $' + Math.abs(bn).toFixed(1) + ' billion ' + (bn < 0 ? 'below' : 'above') + ' the path');
+}
+
+function renderTrackerChart() {
+  const svg = $('tt-chart');
+  const W = Math.round(svg.getBoundingClientRect().width) || 700;
+  const H = Math.round(svg.getBoundingClientRect().height) || 300;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.innerHTML = '';
+  const n = TT.index.length, e = n - 1;
+  const vals = TT.index.concat(TT.path), lo = Math.min(...vals) - 2, hi = Math.max(...vals) + 2;
+  const step = [50, 25, 20, 10, 5].find(st => Math.ceil(hi / st) - Math.floor(lo / st) >= 3) || 5;   // largest round step giving 4+ ticks
+  const yMin = Math.floor(lo / step) * step, yMax = Math.ceil(hi / step) * step;
+  const x0 = M.left, x1 = W - M.right, y0 = M.top, y1 = H - M.bottom;
+  const sx = i => x0 + i / Math.max(1, e) * (x1 - x0);
+  const sy = v => y0 + (1 - (v - yMin) / (yMax - yMin)) * (y1 - y0);
+
+  for (let t = yMin; t <= yMax; t += step) {
+    svg.appendChild(svgEl('line', {x1: x0, y1: sy(t), x2: x1, y2: sy(t), stroke: t === 100 ? 'var(--border-2)' : 'var(--border)', 'stroke-width': 1}));
+    svg.appendChild(svgEl('text', {x: x0 - 6, y: sy(t) + 4, 'font-size': 11, fill: 'var(--text-3)', 'text-anchor': 'end'}, t));
+  }
+  const years = [];
+  for (let i = 0; i <= e; i++) if (ttMonth(i).endsWith('-01')) years.push(i);
+  const stride = Math.ceil(years.length / Math.max(2, Math.floor((x1 - x0) / 56)));
+  years.forEach((i, k) => {
+    if (k % stride === 0) svg.appendChild(svgEl('text', {x: sx(i), y: H - 6, 'font-size': 11, fill: 'var(--text-3)', 'text-anchor': 'middle'}, ttMonth(i).slice(0, 4)));
+  });
+  svg.appendChild(svgEl('text', {x: x0 + 4, y: sy(100) - 5, 'font-size': 11, 'font-weight': 600, fill: 'var(--text-3)',
+    stroke: 'var(--card)', 'stroke-width': 3, 'stroke-linejoin': 'round', 'paint-order': 'stroke'}, '2024 = 100'));
+
+  const line = (from, to, get) => { let d = ''; for (let i = from; i <= to; i++) d += (i === from ? 'M' : 'L') + sx(i).toFixed(1) + ',' + sy(get(i)).toFixed(1); return d; };
+  svg.appendChild(svgEl('path', {d: line(TT_P0, e, i => ttAt('path', i)), fill: 'none', stroke: 'var(--text-2)', 'stroke-width': 2, 'stroke-dasharray': '5,4'}));
+  svg.appendChild(svgEl('path', {d: line(0, e, i => TT.index[i]), fill: 'none', stroke: 'var(--line)', 'stroke-width': 2.5, 'stroke-linejoin': 'round'}));
+  svg.appendChild(svgEl('circle', {cx: sx(e), cy: sy(TT.index[e]), r: 4, fill: 'var(--line)'}));
+
+  const guide = svgEl('line', {y1: y0, y2: y1, stroke: 'var(--text-3)', 'stroke-width': 1, 'stroke-dasharray': '2,2', visibility: 'hidden'});
+  const dot = svgEl('circle', {r: 4, fill: 'var(--line)', stroke: 'var(--card)', 'stroke-width': 2, visibility: 'hidden'});
+  svg.append(guide, dot);
+  Object.assign(ttChart, {W, e, x0, x1, sx, sy, guide, dot});
+}
+
+function showTrackerReadout(evt) {
+  const {e, x0, x1, sx, sy, guide, dot} = ttChart;
+  const box = $('tt-chart').getBoundingClientRect();
+  const t = (evt.clientX - box.left - x0) / (x1 - x0);
+  if (t < 0 || t > 1) { hideTrackerReadout(); return; }
+  const i = Math.round(t * e), x = sx(i), y = sy(TT.index[i]);
+  guide.setAttribute('x1', x); guide.setAttribute('x2', x); guide.setAttribute('visibility', 'visible');
+  dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.setAttribute('visibility', 'visible');
+
+  const row = (label, value) => '<div class="ht-row"><span>' + label + '</span><strong>' + value + '</strong></div>';
+  const path = ttAt('path', i), pct = ttAt('gap_pct', i);
+  const tip = $('tt-tooltip');
+  tip.innerHTML = '<div class="ht-month">12 months to ' + monthLabel(ttMonth(i)) + '</div>'
+    + row('Domestic exports, 12 months', '$' + TT.sum12[i].toFixed(1) + 'B')
+    + row('Index (2024 = 100)', TT.index[i].toFixed(1))
+    + (path != null ? row('Required path', path.toFixed(1)) : '')
+    + (pct != null && i > TT_P0 ? row('Gap', signed(pct, 1) + '%') : '');
+  tip.style.display = 'block';
+
+  const card = $('target').getBoundingClientRect();
+  const px = box.left - card.left + x, py = box.top - card.top + y;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = (px + 14 + w > card.width - 8 ? Math.max(8, px - 14 - w) : px + 14) + 'px';
+  tip.style.top = (py - h - 10 < 8 ? py + 14 : py - h - 10) + 'px';
+}
+
+function hideTrackerReadout() {
+  $('tt-tooltip').style.display = 'none';
+  if (ttChart.guide) { ttChart.guide.setAttribute('visibility', 'hidden'); ttChart.dot.setAttribute('visibility', 'hidden'); }
+}
+
+function initTracker() {
+  if (!TT) { $('target').hidden = true; return; }
+  const chartEl = $('tt-chart');
+  chartEl.setAttribute('font-family', getComputedStyle(document.body).fontFamily);
+  chartEl.addEventListener('pointermove', showTrackerReadout);
+  chartEl.addEventListener('pointerdown', showTrackerReadout);
+  chartEl.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTrackerReadout(); });
+  document.addEventListener('pointerdown', e => { if (!chartEl.contains(e.target)) hideTrackerReadout(); });
+  new ResizeObserver(() => {
+    if (Math.round(chartEl.getBoundingClientRect().width) !== ttChart.W) renderTrackerChart();
+  }).observe(chartEl);
+  renderTrackerStats();
+  renderTrackerChart();
+}
+
+const d = DATA.updated ? DATA.updated.split('-').map(Number) : null;
+if (TT) setText('latest-data', 'Data to ' + monthLabel(ttMonth(TT.index.length - 1)));
+if (d) setText('pub-date', 'Updated ' + MONTHS[d[1] - 1] + ' ' + d[2] + ', ' + d[0]);
+initTracker();
+</script>
+</body>
+</html>
