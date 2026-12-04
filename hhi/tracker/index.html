@@ -106,7 +106,7 @@ p { text-wrap: pretty; }
 select { width: 100%; padding: 8px 10px; font-size: 14px; border: 1px solid var(--border-2); border-radius: 8px; background: var(--card); color: var(--text-1); cursor: pointer; }
 
 /* The three figures that answer the page's question */
-#content { scroll-margin-top: 96px; }   /* clears the sticky header when a table row brings it into view */
+#content, #drivers { scroll-margin-top: 96px; }   /* clears the sticky header when a table row brings it into view */
 /* Each tile spans three rows of the shared grid, so labels, figures and notes line up across a row (tracker page) */
 .stat { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 2px; align-content: start; min-width: 0; padding: 16px 18px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
 .stat:first-child { border-top: 3px solid var(--navy); }

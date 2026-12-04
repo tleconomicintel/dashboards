@@ -112,7 +112,7 @@ p { text-wrap: pretty; }
 select { width: 100%; padding: 8px 10px; font-size: 14px; border: 1px solid var(--border-2); border-radius: 8px; background: var(--card); color: var(--text-1); cursor: pointer; }
 
 /* The three figures that answer the page's question */
-#content { scroll-margin-top: 96px; }   /* clears the sticky header when a table row brings it into view */
+#content, #drivers { scroll-margin-top: 96px; }   /* clears the sticky header when a table row brings it into view */
 /* Each tile spans three rows of the shared grid, so labels, figures and notes line up across a row (tracker page) */
 .stat { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 2px; align-content: start; min-width: 0; padding: 16px 18px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
 .stat:first-child { border-top: 3px solid var(--navy); }
@@ -534,26 +534,18 @@ function recordStatus(ser, mi) {
 }
 
 // ── Summary figures ─────────────────────────────────────────────
-// The heading asks the question for the current view; the bullets under it answer with the latest
-// 12-month reading and how it compares with a year earlier, 2024 and 2019 (before the pandemic).
-// The 12-month average in December is that calendar year's average.
-const BASE_YEARS = [['2024', '2024'], ['2019', '2019 (pre-pandemic)']];
+// The heading asks the question for the current view. Two bullets answer it: the latest 12-month
+// HHI and its change from a year earlier, then which partners drove that change (driverStory).
 
-function shortStatus(ser, v) {
-  const status = recordStatus(ser, REF_MI);
-  return status === 'lowest on record' ? 'record low' : status === 'highest on record' ? 'record high'
-    : levelName(v).toLowerCase() + ' concentration';
-}
-function figure(item, label, value) {   // "label: <b>value</b>"
-  const b = document.createElement('b');
-  b.textContent = value;
-  item.append(label + ': ', b);
-}
-function bullet(list, parts, note) {     // parts: [[label, value], ...], joined with a middle dot
-  const item = document.createElement('li');
-  parts.forEach(([label, value], i) => { if (i) item.append(' \u00b7 '); figure(item, label, value); });
-  if (note) item.append(' (' + note + ')');
-  list.append(item);
+// Writes a line from segments: plain strings, or {b: 'text'} for a bold figure
+function segments(el, segs) {
+  el.replaceChildren();
+  segs.forEach(sg => {
+    if (typeof sg === 'string') { el.append(sg); return; }
+    const b = document.createElement('b');
+    b.textContent = sg.b;
+    el.append(b);
+  });
 }
 
 function renderStats() {
@@ -566,21 +558,24 @@ function renderStats() {
 
   const list = $('key-figures');
   list.replaceChildren();
-  if (v == null) {
-    const item = document.createElement('li');
-    item.textContent = 'There is not enough export data to measure concentration for this view.';
-    list.append(item);
-    return;
-  }
-  bullet(list, [['12-month HHI, ' + refMonth(0, true), v.toFixed(2)]], shortStatus(ma, v));
-  const pctYear = pctChange(v, reading(ma, REF_MI - 12));
-  if (pctYear != null) bullet(list, [['vs a year earlier', signed(pctYear, 1) + '%']]);
-  const base = BASE_YEARS.map(([y, label]) => [label, pctChange(v, reading(ma, ymToMi(y + '-12')))])
-    .filter(([, pct]) => pct != null).map(([label, pct]) => ['vs ' + label, signed(pct, 1) + '%']);
-  if (base.length) bullet(list, base);
-  if (state.partner === 'all') {
-    const maX = getSeries(state.geo, state.product, 'exus'), vX = reading(maX, REF_MI);
-    if (vX != null) bullet(list, [['Excluding the US', vX.toFixed(2)]], shortStatus(maX, vX));
+  const add = segs => { const li = document.createElement('li'); segments(li, segs); list.append(li); return li; };
+  if (v == null) { add(['There is not enough export data to measure concentration for this view.']); return; }
+
+  const status = recordStatus(ma, REF_MI);
+  const level = status ? 'a record ' + (status.startsWith('lowest') ? 'low' : 'high') : 'a ' + levelName(v).toLowerCase() + ' level';
+  const pct = pctChange(v, reading(ma, REF_MI - 12));
+  add(['In ' + refMonth() + ', the 12-month HHI was ', {b: v.toFixed(2)}, ', ' + level]
+    .concat(pct == null ? ['.']
+      : Math.abs(pct) < 0.5 ? [' and about as concentrated as a year earlier.']
+      : [' and ', {b: Math.abs(pct).toFixed(1) + '% ' + (pct < 0 ? 'less' : 'more') + ' concentrated'}, ' than a year earlier.']));
+
+  const story = driverStory(1);
+  if (story) {
+    const li = add(story);
+    const a = document.createElement('a');
+    a.href = '#drivers';
+    a.textContent = 'See all partners';
+    li.append(' ', a);
   }
 }
 
@@ -919,20 +914,11 @@ function drvContrib(v) {
   return Math.abs(v) < 0.0005 ? '0.000' : '<span class="' + (v > 0 ? 'pos' : 'neg') + '">' + signed(v, 3) + '</span>';
 }
 
-function renderDrivers() {
-  const D = DATA.drivers, card = $('drivers');
-  card.hidden = !D;
-  if (!D) return;
-  const row = D.views[state.geo + '|' + state.product + '|' + state.partner];
-  const b = state.base, [baseText, basePhrase] = DRV_BASES[b];
-  setText('drv-sub', geoName(state.geo) + ' · ' + productName(state.product) + ' · ' + partnerName(state.partner)
-    + '. 12-month averages, ' + drvShort(0) + ' against ' + (b >= 2 ? drvShort(b) + ' (calendar year)' : drvShort(b)) + '.');
-  const t = $('drv');
-  if (!row || !row[0] || !row[2 * b]) {
-    setText('drv-summary', 'There is not enough export data to compare these periods for this view.');
-    t.innerHTML = ''; setText('drv-note', '');
-    return;
-  }
+// The partner figures for the current view against window b (1: a year earlier, 2: 2024, 3: 2019)
+function driverRows(b) {
+  const D = DATA.drivers;
+  const row = D && D.views[state.geo + '|' + state.product + '|' + state.partner];
+  if (!row || !row[0] || !row[2 * b]) return null;
   const [nowS, nowP, thenS, thenP] = [row[0], row[1], row[2 * b], row[2 * b + 1]];
   const all = D.partners.map((name, i) => ({
     name, now: nowS[i] / D.shareScale * 100, then: thenS[i] / D.shareScale * 100,
@@ -940,39 +926,58 @@ function renderDrivers() {
   })).map(r => Object.assign(r, {pts: r.now - r.then}));
   const named = all.filter(r => r.name !== 'Other countries' && (r.now > 0 || r.then > 0));
   const top = named.slice().sort((x, y) => y.now - x.now).slice(0, DRV_TOP);
+  const total = all.reduce((s, r) => s + r.contrib, 0);
+  const hhiThen = thenP.reduce((s, v) => s + v, 0) / D.partScale;
+  return {all, top, total, hhiThen};
+}
+
+// Which partner's share did most of the moving, and who moved most the other way, as line segments
+// (bold figures). Names only partners shown in the drivers table. Null without data.
+function driverStory(b) {
+  const d = driverRows(b);
+  if (!d) return null;
+  const {top, total, hhiThen} = d;
+  const move = r => [(r.pts < 0 ? 'down ' : 'up '), {b: Math.abs(r.pts).toFixed(1) + ' points'}, ' to ', {b: r.now.toFixed(1) + '%'}, '.'];
+  const pct = hhiThen ? total / hhiThen * 100 : 0;
+  if (Math.abs(pct) < 0.5) {
+    const mover = top.slice().sort((x, y) => Math.abs(y.pts) - Math.abs(x.pts))[0];
+    return ['Concentration was about the same.'].concat(mover && Math.abs(mover.pts) >= 0.1
+      ? [' The biggest shift was ' + drvShareOf(mover.name) + ', '].concat(move(mover)) : []);
+  }
+  const lead = top.slice().sort((x, y) => (total < 0 ? x.contrib - y.contrib : y.contrib - x.contrib))[0];
+  if (!lead || Math.sign(lead.contrib) !== Math.sign(total)) {
+    return ['Concentration ' + (total < 0 ? 'fell' : 'rose') + ', but none of the largest partners drove the change; '
+      + 'it came from smaller partners in All others.'];
+  }
+  let segs = [(lead.contrib / total >= 0.5 ? 'Most of the ' : 'The largest part of the ') + (total < 0 ? 'fall' : 'rise')
+    + ' in concentration came from ' + drvShareOf(lead.name) + ', '].concat(move(lead));
+  const other = top.filter(r => r !== lead).sort((x, y) => (lead.pts < 0 ? y.pts - x.pts : x.pts - y.pts))[0];
+  if (other && Math.abs(other.pts) >= 0.1 && Math.sign(other.pts) !== Math.sign(lead.pts)) {
+    segs = segs.concat([' ' + drvCap(drvName(other.name)) + (other.pts > 0 ? ' gained most, ' : ' lost most, ')]).concat(move(other));
+  }
+  return segs;
+}
+
+function renderDrivers() {
+  const D = DATA.drivers, card = $('drivers');
+  card.hidden = !D;
+  if (!D) return;
+  const b = state.base, [, basePhrase] = DRV_BASES[b];
+  setText('drv-sub', geoName(state.geo) + ' · ' + productName(state.product) + ' · ' + partnerName(state.partner)
+    + '. 12-month averages, ' + drvShort(0) + ' against ' + (b >= 2 ? drvShort(b) + ' (calendar year)' : drvShort(b)) + '.');
+  const t = $('drv');
+  if (!driverRows(b)) {
+    setText('drv-summary', 'There is not enough export data to compare these periods for this view.');
+    t.innerHTML = ''; setText('drv-note', '');
+    return;
+  }
+  const {all, top, total} = driverRows(b);
   const rest = all.filter(r => !top.includes(r));
   const others = rest.reduce((o, r) => ({name: 'All others', now: o.now + r.now, then: o.then + r.then,
     pts: o.pts + r.pts, contrib: o.contrib + r.contrib}), {name: 'All others', now: 0, then: 0, pts: 0, contrib: 0});
-  const total = all.reduce((s, r) => s + r.contrib, 0);
-  const hhiThen = thenP.reduce((s, v) => s + v, 0) / D.partScale;
-
-  // One sentence: which partner's share did most of the moving, and who moved most the other way
-  const pct = hhiThen ? total / hhiThen * 100 : 0;
-  let text;
-  if (Math.abs(pct) < 0.5) {
-    const mover = top.slice().sort((x, y) => Math.abs(y.pts) - Math.abs(x.pts))[0];
-    text = basePhrase + ', concentration was about the same.'
-      + (mover && Math.abs(mover.pts) >= 0.1 ? ' The biggest shift was ' + drvShareOf(mover.name) + ', '
-        + (mover.pts < 0 ? 'down ' : 'up ') + Math.abs(mover.pts).toFixed(1) + ' points to ' + mover.now.toFixed(1) + '%.' : '');
-  } else {
-    const word = total < 0 ? 'fall' : 'rise';
-    const lead = top.slice().sort((x, y) => (total < 0 ? x.contrib - y.contrib : y.contrib - x.contrib))[0];
-    if (!lead || Math.sign(lead.contrib) !== Math.sign(total)) {
-      setText('drv-summary', basePhrase + ', concentration ' + (total < 0 ? 'fell' : 'rose')
-        + ', but none of the largest partners below drove the change; it came from smaller partners in All others.');
-    } else {
-    text = basePhrase + ', ' + (lead.contrib / total >= 0.5 ? 'most of the ' : 'the largest part of the ') + word
-      + ' in concentration came from ' + drvShareOf(lead.name) + ', ' + (lead.pts < 0 ? 'down ' : 'up ')
-      + Math.abs(lead.pts).toFixed(1) + ' points to ' + lead.now.toFixed(1) + '%.';
-    const other = top.filter(r => r !== lead)
-      .sort((x, y) => (lead.pts < 0 ? y.pts - x.pts : x.pts - y.pts))[0];
-    if (other && Math.abs(other.pts) >= 0.1 && Math.sign(other.pts) !== Math.sign(lead.pts)) {
-      text += ' ' + drvCap(drvName(other.name)) + (other.pts > 0 ? ' gained most, up ' : ' lost most, down ')
-        + Math.abs(other.pts).toFixed(1) + ' points to ' + other.now.toFixed(1) + '%.';
-    }
-    }
-  }
-  if (text) setText('drv-summary', text);
+  const story = driverStory(b);
+  story[0] = basePhrase + ', ' + story[0].charAt(0).toLowerCase() + story[0].slice(1);
+  segments($('drv-summary'), story);
 
   const maxC = Math.max(...top.concat([others]).map(r => Math.abs(r.contrib)), 1e-9);
   const bar = c => {
