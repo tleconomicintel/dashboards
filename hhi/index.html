@@ -25,7 +25,7 @@ else if (location.hash === '#target') location.replace('/hhi/tracker/');   // th
 </script>
 
 <!-- tl-chrome:head -->
-<link rel="stylesheet" href="/assets/chrome.css?v=cfd5211c">
+<link rel="stylesheet" href="/assets/chrome.css?v=ae4d5e17">
 <link rel="icon" type="image/png" href="/assets/logo.png">
 <!-- /tl-chrome:head -->
 
@@ -46,6 +46,7 @@ else if (location.hash === '#target') location.replace('/hhi/tracker/');   // th
   --track: #ECE9E1;
   --border: rgba(60,45,20,0.12);
   --border-2: rgba(60,45,20,0.26);
+  --input-border: rgba(60,45,20,0.5);   /* 3:1 against the card, for select boundaries */
   --shadow: 0 1px 2px rgba(60,45,20,0.04), 0 6px 20px -10px rgba(60,45,20,0.12);
   --band-l: #5BA59A;
   --band-m: #E8B470;
@@ -75,6 +76,7 @@ else if (location.hash === '#target') location.replace('/hhi/tracker/');   // th
     --track: #252C38;
     --border: rgba(255,255,255,0.12);
     --border-2: rgba(255,255,255,0.24);
+    --input-border: rgba(255,255,255,0.42);
     --shadow: none;
     --band-l-ink: #7CC4B8;
     --band-h-ink: #EE8C6B;
@@ -108,7 +110,7 @@ p { text-wrap: pretty; }
 /* View filters */
 .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 10px; margin-bottom: 14px; }
 .filters label { display: block; font-size: 12.5px; font-weight: 600; color: var(--text-2); margin: 0 0 4px 2px; }
-select { width: 100%; padding: 8px 10px; font-size: 14px; border: 1px solid var(--border-2); border-radius: 8px; background: var(--card); color: var(--text-1); cursor: pointer; }
+select { width: 100%; padding: 8px 10px; font-size: 14px; border: 1px solid var(--input-border); border-radius: 8px; background: var(--card); color: var(--text-1); cursor: pointer; }
 
 /* The three figures that answer the page's question */
 #content, #drivers { scroll-margin-top: 96px; }   /* clears the sticky header when a table row brings it into view */
@@ -131,7 +133,7 @@ select { width: 100%; padding: 8px 10px; font-size: 14px; border: 1px solid var(
 /* Trend chart: drawn at its on-screen size, so text is never stretched */
 .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin: 0 0 6px; font-size: 12px; color: var(--text-2); }
 .swatch { display: inline-block; width: 16px; margin-right: 6px; vertical-align: middle; border-top: 2.5px solid var(--line); }
-.swatch-dash { border-top: 1.5px dashed var(--line); }
+.swatch-dash { border-top: 1px solid var(--line); opacity: 0.45; }
 .swatch-ev { width: 10px; height: 10px; border: 0; border-radius: 2px; }
 .legend-hint { color: var(--text-3); }
 .swatch-path { border-top: 2px dashed var(--text-2); }
@@ -143,6 +145,12 @@ select { width: 100%; padding: 8px 10px; font-size: 14px; border: 1px solid var(
 .up-bg { background: var(--line); }
 .down-bg { background: var(--text-3); }
 #growth { scroll-margin-top: 96px; }
+.gr { max-width: 820px; }                       /* keeps the growth table readable across a row */
+.gr .bar-track { width: 120px; }
+.data-table { margin: 12px 0 0; font-size: 13px; color: var(--text-2); }
+.data-table summary { cursor: pointer; font-weight: 600; color: var(--link); padding: 6px 0; }
+.data-table .table-wrap { max-height: 320px; overflow: auto; margin-top: 6px; }
+.data-table table { max-width: 640px; }
 #tt-chart { display: block; width: 100%; height: clamp(220px, 28vw, 380px); touch-action: pan-y; }
 .tt-note { margin: 12px 0 0; font-size: 13px; line-height: 1.6; color: var(--text-2); }
 a.tb-btn { text-decoration: none; }
@@ -309,11 +317,17 @@ a.tb-btn { text-decoration: none; }
     <div class="legend" id="legend">
       <span><span class="swatch"></span>12-month average</span>
       <span id="legend-monthly" hidden><span class="swatch swatch-dash"></span>Monthly</span>
+      <span id="legend-band" class="legend-hint" hidden></span>
     </div>
-    <svg id="hero" role="img" aria-labelledby="trend-title hero-subtitle"></svg>
+    <svg id="hero" role="img" tabindex="0" aria-labelledby="trend-title hero-subtitle" aria-describedby="hero-keys"></svg>
+    <p class="sr-only" id="hero-keys">Use the left and right arrow keys to read each month, up and down to move a year.</p>
     <svg id="event-strip" role="group" aria-label="Events" hidden></svg>
     <p class="event-desc" id="event-desc" aria-live="polite" hidden></p>
     <div class="hero-tooltip" id="hero-tooltip"></div>
+    <details class="data-table">
+      <summary>Show the data</summary>
+      <div class="table-wrap"><table class="cmp" id="trend-table"></table></div>
+    </details>
     <p class="card-source">Source: Statistics Canada <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1210017501" target="_blank" rel="noopener">Table 12-10-0175-01</a>; TL Economic Intelligence calculations.</p>
   </section>
 
@@ -481,7 +495,6 @@ const PRODUCT_PHRASES = {
   'Aircraft': 'aircraft and transport equipment', 'Consumer': 'consumer goods', 'Special': 'special transactions',
 };
 const MONTHS =['January','February','March','April','May','June','July','August','September','October','November','December'];
-const BAND_COLORS = {l: 'var(--band-l)', m: 'var(--band-m)', h: 'var(--band-h)'};
 const REF_MI = DATA.latestMi['CA|Total|all'];   // every figure on the page is read at this month
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -574,7 +587,7 @@ function renderStats() {
 
   const story = driverStory(1);
   if (story) {
-    const li = add(story);
+    const li = add(story.map(sg => typeof sg === 'string' ? sg : sg.b));   // plain: bold stays on the two headline figures
     const a = document.createElement('a');
     a.href = '#drivers';
     a.textContent = 'See all partners';
@@ -586,6 +599,18 @@ function renderStats() {
 // Drawn in screen pixels at the chart's current size (redrawn on resize).
 const M = {left: 40, right: 12, top: 12, bottom: 24};
 const chart = {};   // the current drawing, for the hover readout
+
+// The chart's 12-month averages as a table (in a closed <details>): each December in the window, plus the latest month
+function renderTrendTable() {
+  const {s, e, ma} = chart, rows = [];
+  for (let mi = s; mi <= e; mi++) if (DATA.dates[mi].endsWith('-12') || mi === e) rows.push(mi);
+  $('trend-table').innerHTML = '<thead><tr><th scope="col">Month</th><th scope="col" class="r">12-month HHI</th>'
+    + '<th scope="col" class="r">Level</th><th scope="col" class="r">vs a year earlier, %</th></tr></thead><tbody>'
+    + rows.reverse().map(mi => { const v = reading(ma, mi), pct = pctChange(v, reading(ma, mi - 12));
+      return '<tr><td>' + monthLabel(DATA.dates[mi], true) + '</td><td class="r num">' + (v != null ? v.toFixed(4) : '\u2014')
+        + '</td><td class="r">' + (v != null ? levelName(v) : '') + '</td><td class="r num">' + (pct != null ? signed(pct, 1) : '\u2014') + '</td></tr>'; }).join('')
+    + '</tbody>';
+}
 
 function linePath(ser, s, e, sx, sy) {   // months with no reading break the line
   let d = '', on = false;
@@ -669,13 +694,18 @@ function renderHero() {
   // Concentration thresholds, labelled at the left so the latest readings on the right stay clear
   [[0.15, 'Moderate 0.15', 'var(--band-l)', 'var(--band-l-ink)'], [0.25, 'High 0.25', 'var(--band-h)', 'var(--band-h-ink)']].forEach(([v, text, color, ink]) => {
     if (v <= yMin || v >= yMax) return;
-    svg.appendChild(svgEl('line', {x1: x0, y1: sy(v), x2: x1, y2: sy(v), stroke: color, 'stroke-width': 1, opacity: 0.7}));
+    svg.appendChild(svgEl('line', {x1: x0, y1: sy(v), x2: x1, y2: sy(v), stroke: ink, 'stroke-width': 1}));
     label(x0 + 4, sy(v) - 4, text, ink, {'font-size': 11});
   });
+  // When the whole chart sits inside one level band (no threshold line drawn), say which in the key
+  const oneBand = ![0.15, 0.25].some(v => v > yMin && v < yMax) ? bandFor((yMin + yMax) / 2) : null;
+  $('legend-band').hidden = !oneBand;
+  if (oneBand) $('legend-band').textContent = {l: 'All in the low band (below 0.15)', m: 'All in the moderate band (0.15 to 0.25)',
+    h: 'All in the high band (0.25 and above)'}[oneBand];
 
   // Series: monthly (dashed, faint, when shown) under the 12-month average, which ends in a dot
   $('legend-monthly').hidden = !state.monthly;
-  if (raw && state.monthly) svg.appendChild(svgEl('path', {d: linePath(raw, s, e, sx, sy), fill: 'none', stroke: 'var(--line)', 'stroke-width': 1.1, opacity: 0.6, 'stroke-dasharray': '3,3'}));
+  if (raw && state.monthly) svg.appendChild(svgEl('path', {d: linePath(raw, s, e, sx, sy), fill: 'none', stroke: 'var(--line)', 'stroke-width': 1, opacity: 0.45}));   // solid and light: texture, not a second claim
   if (ma) {
     svg.appendChild(svgEl('path', {d: linePath(ma, s, e, sx, sy), fill: 'none', stroke: 'var(--line)', 'stroke-width': 2.5, 'stroke-linejoin': 'round'}));
     let last = e;
@@ -688,7 +718,8 @@ function renderHero() {
   const guide = svgEl('line', {y1: y0, y2: y1, stroke: 'var(--text-3)', 'stroke-width': 1, 'stroke-dasharray': '2,2', visibility: 'hidden'});
   const dot = svgEl('circle', {r: 4, fill: 'var(--line)', stroke: 'var(--card)', 'stroke-width': 2, visibility: 'hidden'});
   svg.append(guide, dot);
-  Object.assign(chart, {W, s, e, x0, x1, sx, sy, ma, raw, guide, dot});
+  Object.assign(chart, {W, s, e, x0, x1, sx, sy, ma, raw, guide, dot, mi: null});
+  renderTrendTable();
 
   // A plain-language title that follows the time window, and which way is worse
   setText('trend-title', 'How export concentration has changed '
@@ -700,11 +731,18 @@ function renderHero() {
 }
 
 function showReadout(evt) {
-  const {s, e, x0, x1, sx, sy, ma, raw, guide, dot} = chart;
+  const {s, e, x0, x1} = chart;
   const box = $('hero').getBoundingClientRect();
   const t = (evt.clientX - box.left - x0) / (x1 - x0);
   if (t < 0 || t > 1) { hideReadout(); return; }
-  const mi = Math.round(s + t * (e - s));
+  showReadoutAt(Math.round(s + t * (e - s)));
+}
+
+// The readout for month index mi (pointer or arrow keys)
+function showReadoutAt(mi) {
+  const {sx, sy, ma, raw, guide, dot} = chart;
+  chart.mi = mi;
+  const box = $('hero').getBoundingClientRect();
   const v12 = reading(ma, mi), vRaw = state.monthly ? reading(raw, mi) : null;
   if (v12 == null && vRaw == null) { hideReadout(); return; }
   const x = sx(mi), y = sy(v12 != null ? v12 : vRaw);
@@ -822,7 +860,7 @@ function pctCell(v) {
 function rowHtml(r, selected) {
   const hhi = r.ma == null ? '—'
     : '<span class="hhi-cell"><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:' + (r.ma * 100).toFixed(1)
-      + '%;background:' + BAND_COLORS[bandFor(r.ma)] + '"></span></span>' + r.ma.toFixed(2)
+      + '%;background:var(--line)"></span></span>' + r.ma.toFixed(2)
       + '<span class="sr-only"> (' + levelName(r.ma) + ')</span></span>';
   return '<tr data-val="' + r.val + '"' + (selected ? ' class="is-selected"' : '') + '>'
     + '<td><button type="button" class="row-btn"' + (selected ? ' aria-current="true"' : '') + '>' + r.name + '</button></td>'
@@ -986,8 +1024,11 @@ function renderDrivers() {
   const rest = all.filter(r => !top.includes(r));
   const others = rest.reduce((o, r) => ({name: 'All others', now: o.now + r.now, then: o.then + r.then,
     pts: o.pts + r.pts, contrib: o.contrib + r.contrib}), {name: 'All others', now: 0, then: 0, pts: 0, contrib: 0});
-  const story = driverStory(b);
-  story[0] = basePhrase + ', ' + story[0].charAt(0).toLowerCase() + story[0].slice(1);
+  // Against a year earlier the hero already tells the story, so the card states the total instead
+  const story = b === 1 ? ['Compared with a year earlier, the 12-month HHI ' + (total < 0 ? 'fell ' : total > 0 ? 'rose ' : 'was unchanged'),
+    {b: total ? Math.abs(total).toFixed(3) : ''}, total ? '. Each partner\u2019s contribution is its part of that change; the rows add up to it.' : '.']
+    : driverStory(b);
+  if (b !== 1) story[0] = basePhrase + ', ' + story[0].charAt(0).toLowerCase() + story[0].slice(1);
   segments($('drv-summary'), story);
 
   const maxC = Math.max(...top.concat([others]).map(r => Math.abs(r.contrib)), 1e-9);
@@ -1153,6 +1194,17 @@ function init() {
   hero.addEventListener('pointermove', showReadout);
   hero.addEventListener('pointerdown', showReadout);
   hero.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideReadout(); });
+  // Keyboard: focus shows the latest month; arrow keys, Home and End move through the months shown
+  hero.addEventListener('focus', () => showReadoutAt(chart.mi != null && chart.mi >= chart.s && chart.mi <= chart.e ? chart.mi : chart.e));
+  hero.addEventListener('blur', hideReadout);
+  hero.addEventListener('keydown', ev => {
+    const step = {ArrowLeft: -1, ArrowRight: 1, ArrowDown: -12, ArrowUp: 12}[ev.key];
+    const cur = chart.mi != null ? chart.mi : chart.e;
+    const mi = ev.key === 'Home' ? chart.s : ev.key === 'End' ? chart.e : step != null ? cur + step : null;
+    if (mi == null) return;
+    ev.preventDefault();
+    showReadoutAt(Math.max(chart.s, Math.min(chart.e, mi)));
+  });
   document.addEventListener('pointerdown', e => { if (!hero.contains(e.target)) hideReadout(); });
   new ResizeObserver(() => {
     if (Math.round(hero.getBoundingClientRect().width) !== chart.W) renderHero();
