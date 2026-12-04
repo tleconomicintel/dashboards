@@ -994,6 +994,10 @@ function renderDrivers() {
   setText('drv-note', 'Shares are 12-month averages of each partner\u2019s monthly share of export value'
     + (state.partner === 'exus' ? ' outside the US' : '') + ', averaged the same way as the index. Contribution to change is each partner’s part of the change in the 12-month average HHI; the rows add up to the total.'
     + ' Green lowers concentration, red raises it. All others includes Statistics Canada’s “Other countries” group.');
+  const how = document.createElement('a');
+  how.href = '/hhi/methodology/#whats-driving-the-change';
+  how.textContent = 'How it is calculated';
+  $('drv-note').append(' ', how);
 }
 
 // ── View in the URL (?geo=ON&product=Energy&partner=exus&window=0) ──

@@ -68,15 +68,25 @@
 <h2 id="how-to-read-the-levels">How to read the levels</h2>
 <p>We classify each reading as low (below 0.15), moderate (0.15 to 0.25) or high (above 0.25). The trend chart marks 0.15 and 0.25 with coloured lines, and the comparison table colours each bar by its level.</p>
 <h2 id="why-the-dashboard-leads-with-the-12-month-average">Why the dashboard leads with the 12-month average</h2>
-<p>Monthly trade data is volatile. A single large shipment, a seasonal pattern or a swing in commodity prices can move one month&rsquo;s HHI sharply. The dashboard therefore leads with the 12-month moving average, the mean of the latest 12 monthly values, and shows the monthly HHI as a dashed line on the trend chart. The cost is lag: a lasting shift shows up gradually in the average, half of it after six months and all of it after twelve.</p>
-<h2 id="year-to-date-figures">Year-to-date figures</h2>
-<p>The comparison table also gives the year-to-date HHI, the average of the monthly HHI from January to the latest month, and compares it with the same months a year earlier. When a change is recent, the year-to-date figure picks it up sooner than the 12-month average.</p>
+<p>Monthly trade data is volatile. A single large shipment, a seasonal pattern or a swing in commodity prices can move one month&rsquo;s HHI sharply. The dashboard therefore leads with the 12-month moving average, the mean of the latest 12 monthly values. Tick &ldquo;Monthly&rdquo; on the trend chart to add the monthly HHI as a dashed line. The cost is lag: a lasting shift shows up gradually in the average, half of it after six months and all of it after twelve.</p>
 <h2 id="excluding-the-united-states">Excluding the United States</h2>
 <p>The United States takes most of Canada&rsquo;s exports, so it dominates the HHI. The &ldquo;excluding the US&rdquo; view drops the United States and recalculates each remaining partner&rsquo;s share of non-US exports. It shows whether exports to the rest of the world are spreading across many markets or gathering in a few. The two measures can move in opposite directions. In July 2026, the 12-month average of the headline HHI fell to a record low while the average excluding the United States reached a record high.</p>
+<h2 id="whats-driving-the-change">What&rsquo;s driving the change</h2>
+<p>The HHI shows how concentrated exports are, but not which partners moved it. The &ldquo;What&rsquo;s driving the change&rdquo; card splits the change in the 12-month average HHI into each partner&rsquo;s contribution.</p>
+<p>Because the HHI is a sum of squared shares, each partner has its own part of the index: its squared share, s<sub>i</sub><sup>2</sup>. The 12-month average HHI is the average of the 12 monthly HHIs, so a partner&rsquo;s part of it is the average of its 12 monthly squared shares. A partner&rsquo;s contribution to the change is the difference in that part between two periods. The contributions add up to the change in the index, apart from rounding.</p>
+<p>How the card is calculated:</p>
+<ul>
+<li><strong>Shares</strong> are 12-month averages: the average of a partner&rsquo;s 12 monthly shares of domestic exports, the same way the index averages the monthly HHI.</li>
+<li><strong>The comparison period</strong> is the same 12 months a year earlier, calendar 2024 or calendar 2019 (before the pandemic). A calendar-year figure is the 12-month average in December.</li>
+<li><strong>The partners shown</strong> are the five largest by current share. &ldquo;All others&rdquo; adds up the rest, including Statistics Canada&rsquo;s &ldquo;Other countries&rdquo; group.</li>
+<li><strong>In the view excluding the United States</strong>, shares are of non-US exports, as in that index.</li>
+</ul>
+<p>Squaring means a change in a large partner&rsquo;s share moves the index far more than the same change for a small partner. In the 12 months to September 2026, the US share of Canada&rsquo;s exports fell 5.7 percentage points, which lowered the HHI by 0.081. The UK share rose 3.9 points but added only 0.006. Together with smaller moves elsewhere, the HHI fell 0.074. So concentration can fall even while one non-US partner gains a large share.</p>
+<p>The contributions show which partners&rsquo; shares moved, not why. A rise in commodity prices, one large shipment or a new tariff can each move a share. And &ldquo;Other countries&rdquo; counts as a single partner, as it does in the index.</p>
 <h2 id="coverage">Coverage</h2>
 <p>The dashboard covers Canada and the ten provinces from January 1997, across the product sections of the North American Product Classification System (NAPCS) that Statistics Canada uses for trade. The comparison table leaves out special transactions trade, a residual category whose movements carry little economic meaning.</p>
 <h2 id="events-on-the-chart">Events on the chart</h2>
-<p>&ldquo;Show events&rdquo; marks three kinds of episodes on the trend chart: market shocks such as commodity cycles, financial crises and geopolitical events; trade agreements and infrastructure that opened new markets; and trade friction such as tariffs and import bans. Select an event to read what happened. The events give context. The HHI alone does not show that an event caused a change.</p>
+<p>Tick &ldquo;Events&rdquo; to mark three kinds of episodes on the trend chart: market shocks such as commodity cycles, financial crises and geopolitical events; trade agreements and infrastructure that opened new markets; and trade friction such as tariffs and import bans. Select an event to read what happened. The events give context. The HHI alone does not show that an event caused a change.</p>
 <h2 id="tracking-the-goal-to-double-non-us-exports">Tracking the goal to double non-US exports</h2>
 <p>In Budget 2025, the federal government set a goal to double Canada&rsquo;s exports to countries other than the United States by 2035. The budget puts those exports at $296.0 billion in 2024 and $591.9 billion in 2035 (<a href="https://budget.canada.ca/2025/report-rapport/chap2-en.html">Budget 2025, Chart 2.1</a>). Doubling over the 11 years from 2024 to 2035 takes growth of about 6.5% a year, compounded.</p>
 <p>The official goal covers exports of goods and services. The tracker covers goods only, because the monthly data by trading partner used on this dashboard (Statistics Canada Table 12-10-0175-01) cover merchandise trade. So it shows whether goods exports outside the US are growing at the pace the goal needs. It doesn&rsquo;t show whether the full goal is on track.</p>
@@ -108,8 +118,8 @@
         <li><a href="#why-a-monthly-index">Why a monthly index</a></li>
         <li><a href="#how-to-read-the-levels">How to read the levels</a></li>
         <li><a href="#why-the-dashboard-leads-with-the-12-month-average">Why the dashboard leads with the 12-month average</a></li>
-        <li><a href="#year-to-date-figures">Year-to-date figures</a></li>
         <li><a href="#excluding-the-united-states">Excluding the United States</a></li>
+        <li><a href="#whats-driving-the-change">What&rsquo;s driving the change</a></li>
         <li><a href="#coverage">Coverage</a></li>
         <li><a href="#events-on-the-chart">Events on the chart</a></li>
         <li><a href="#tracking-the-goal-to-double-non-us-exports">Tracking the goal to double non-US exports</a></li>
