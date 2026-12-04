@@ -528,6 +528,10 @@ function renderGrowth() {
   setText('gr-note', 'Domestic exports in current dollars, so higher prices count as growth. The rows add up to the total. '
     + (by === 'partner' ? 'All others includes Statistics Canada’s “Other countries” group.'
       : by === 'province' ? 'Territories combines Yukon, the Northwest Territories and Nunavut.' : ''));
+  const how = document.createElement('a');
+  how.href = '/hhi/methodology/#where-the-trackers-growth-comes-from';
+  how.textContent = 'How it is calculated';
+  $('gr-note').append(' ', how);
 }
 
 function renderTrackerChart() {
