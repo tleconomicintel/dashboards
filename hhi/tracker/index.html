@@ -93,33 +93,26 @@ p { text-wrap: pretty; }
 /* Heading */
 .page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; margin-bottom: 18px; }
 .page-title { font-family: var(--font-serif); font-size: 34px; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
-.page-lede { max-width: 780px; margin: 0 0 8px; font-size: 18px; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
+.key-figures { margin: 4px 0 10px; padding-left: 20px; font-size: 17px; line-height: 1.55; color: var(--text-2); }
+.key-figures li { margin: 2px 0; padding-left: 2px; }
+.key-figures b { color: var(--text-1); font-weight: 700; font-variant-numeric: tabular-nums; }
 .page-meta { margin: 0; font-size: 13px; color: var(--text-3); }
-.copy-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; border: 1px solid var(--border); background: var(--card); color: var(--text-2); cursor: pointer; transition: color 0.15s, border-color 0.15s; }
-.copy-btn { padding: 0 14px; border-radius: 17px; font-size: 13px; font-weight: 600; }
-.copy-btn:hover { color: var(--text-1); border-color: var(--border-2); }
-.copy-btn.copied { color: var(--neg); border-color: var(--neg); }
 
 
 /* View filters */
-.filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; gap: 10px; margin-bottom: 14px; }
-.f-share { display: flex; align-items: center; height: 38px; }
+.filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 10px; margin-bottom: 14px; }
 .filters label { display: block; font-size: 12.5px; font-weight: 600; color: var(--text-2); margin: 0 0 4px 2px; }
 select { width: 100%; padding: 8px 10px; font-size: 14px; border: 1px solid var(--border-2); border-radius: 8px; background: var(--card); color: var(--text-1); cursor: pointer; }
 
 /* The three figures that answer the page's question */
-#stats { scroll-margin-top: 96px; }   /* clears the sticky header when a table row brings it into view */
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-/* Each tile spans three rows of the shared grid, so labels, figures and notes line up across a row */
+#content { scroll-margin-top: 96px; }   /* clears the sticky header when a table row brings it into view */
+/* Each tile spans three rows of the shared grid, so labels, figures and notes line up across a row (tracker page) */
 .stat { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 2px; align-content: start; min-width: 0; padding: 16px 18px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
 .stat:first-child { border-top: 3px solid var(--navy); }
 .stat-label { font-size: 12.5px; font-weight: 600; color: var(--text-2); }
 .stat-value { font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
 .stat-note { font-size: 12.5px; color: var(--text-3); }
-.stat-switch { font: inherit; text-align: left; color: inherit; cursor: pointer; transition: border-color 0.15s; }
-.stat-switch:hover { border-color: var(--link); }
-.stat-switch .stat-label::after { content: " \2192"; color: var(--link); }
-.scale-note { font-size: 13px; color: var(--text-3); margin: 10px 2px 24px; }
+.scale-note { font-size: 13px; color: var(--text-3); margin: 0 0 4px; }
 .pos { color: var(--pos); }
 .neg { color: var(--neg); }
 .flat { color: var(--text-3); }
@@ -205,17 +198,14 @@ a.tb-btn { text-decoration: none; }
 @media (max-width: 760px) {
   .wrap { padding-top: 22px; }
   .page-title { font-size: 26px; }
-  .page-lede { font-size: 16px; }
+  .key-figures { font-size: 15.5px; }
   .next { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat-value { font-size: 26px; }
   .card { padding: 18px 16px; }
 }
 @media (max-width: 560px) {
   .tt-stats { grid-template-columns: minmax(0, 1fr); }
-  .filters { grid-template-columns: 1fr 1fr; grid-template-areas: "geo partner" "product product" "share share"; }
-  .f-share { grid-area: share; height: auto; }
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stats .stat:first-child { grid-column: 1 / -1; }
+  .filters { grid-template-columns: 1fr 1fr; grid-template-areas: "geo partner" "product product"; }
   .next { grid-template-columns: minmax(0, 1fr); }
   .f-geo { grid-area: geo; }
   .f-product { grid-area: product; }
