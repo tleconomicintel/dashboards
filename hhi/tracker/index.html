@@ -130,7 +130,9 @@ select { width: 100%; padding: 8px 10px; font-size: 14px; border: 1px solid var(
 .legend-hint { color: var(--text-3); }
 .swatch-path { border-top: 2px dashed var(--text-2); }
 .swatch-excl { border-top: 2px solid var(--ev-shock); }
-.tt-ahead { margin: 0 0 14px; max-width: 760px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+.tt-ahead { margin: 14px 0 0; max-width: 760px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+.page-head-roomy { margin-bottom: 36px; }   /* tracker page: room between the hero and the chart */
+.page-head-roomy ~ .card { margin-bottom: 28px; }
 .tt-ahead b, .drv-summary b { color: var(--text-1); font-weight: 700; font-variant-numeric: tabular-nums; }
 .up-bg { background: var(--line); }
 .down-bg { background: var(--text-3); }
@@ -266,7 +268,7 @@ a.tb-btn { text-decoration: none; }
 
 <main class="wrap" id="content">
 
-  <div class="page-head">
+  <div class="page-head page-head-roomy">
     <div>
       <h1 class="page-title" id="tt-title">Are Canada's domestic exports outside the US on pace to double by 2035?</h1>
       <ul class="key-figures" id="tt-figures" aria-live="polite"></ul>
@@ -288,7 +290,6 @@ a.tb-btn { text-decoration: none; }
         </a>
       </div>
     </div>
-    <p class="tt-ahead" id="tt-ahead"></p>
     <div class="legend">
       <span><span class="swatch"></span>Actual (12-month total)</span>
       <span><span class="swatch swatch-path"></span>Required path to double by 2035</span>
@@ -296,6 +297,7 @@ a.tb-btn { text-decoration: none; }
     </div>
     <svg id="tt-chart" role="img" aria-labelledby="tt-card-title tt-figures"></svg>
     <div class="hero-tooltip" id="tt-tooltip"></div>
+    <p class="tt-ahead" id="tt-ahead"></p>
     <p class="tt-note">Domestic exports of goods only. Each point is a 12-month total, indexed so that 2024 = 100. The federal goal also covers services. <a href="/hhi/methodology/#tracking-the-goal-to-double-non-us-exports">How it is measured</a></p>
     <p class="card-source">Source: Statistics Canada <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1210017501" target="_blank" rel="noopener">Table 12-10-0175-01</a> (domestic exports); Government of Canada, <a href="https://budget.canada.ca/2025/report-rapport/chap2-en.html" target="_blank" rel="noopener">Budget 2025</a>, Chart 2.1; TL Economic Intelligence calculations.</p>
   </section>
@@ -429,7 +431,6 @@ function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
 function productShort(p) { return PRODUCT_SHORT[p] || p.charAt(0).toLowerCase() + p.slice(1); }
 function exFlow() { return productShort(EX.product) + ' to ' + nameOf(EX.partner); }   // "metal and mineral products to the UK"
 function bn(v) { return '$' + Math.abs(v).toFixed(1) + ' billion'; }
-const GROWTH_RATE = TT ? Math.pow(2, 1 / (TT.target_year - TT.base_year)) - 1 : 0;   // the path's exact yearly rate
 function pathGap(index, i) { return (index / ttAt('path', i) - 1) * 100; }
 function vsPath(pct) {   // "28.9% above" / "1.2% below" / "on" (the path)
   return Math.abs(pct) <= ON_PACE ? 'on' : Math.abs(pct).toFixed(1) + '% ' + (pct > 0 ? 'above' : 'below');
@@ -438,38 +439,33 @@ function vsPath(pct) {   // "28.9% above" / "1.2% below" / "on" (the path)
 // Two bullets answer the title's question: where exports stand against the path, then what drove the growth.
 function renderTrackerFigures() {
   const i = TT.index.length - 1, month = monthLabel(ttMonth(i)), pct = ttAt('gap_pct', i);
-  const ahead = pct > ON_PACE, behind = pct < -ON_PACE, up = TT.index[i] - 100;
+  const ahead = pct > ON_PACE, behind = pct < -ON_PACE;
   const list = $('tt-figures');
   list.replaceChildren();
   const add = segs => { const li = document.createElement('li'); segments(li, segs); list.append(li); };
   add([(ahead ? 'Yes, so far. ' : behind ? 'Not yet. ' : 'Yes. ') + 'In the 12 months to ' + month
-    + ', domestic exports to countries other than the US were ', {b: bn(TT.sum12[i])}, ', '
-    + (up >= 0 ? 'up ' : 'down '), {b: Math.abs(up).toFixed(1) + '%'}, ' from ' + TT.base_year + ' and ',
-    {b: vsPath(pct)}, ' the path to double by ' + TT.target_year + '.']);
+    + ', domestic exports outside the US were ', {b: bn(TT.sum12[i])}, ', ', {b: vsPath(pct)},
+    ' the path to double by ' + TT.target_year + '.']);
   if (!G) return;
   const growth = TT.sum12[i] - TT.base_billions, flow = EX.now - EX.base;
   if (growth > 0 && flow > 0) {
     const exPct = pathGap(EX.index[i], i), still = ahead && exPct > ON_PACE ? 'still ' : '';
-    add([{b: (flow / growth * 100).toFixed(1) + '%'}, ' of the growth since ' + TT.base_year + ' came from '
-      + exFlow() + ', up ', {b: bn(flow)}, '. Without them, exports would ' + still + 'be ', {b: vsPath(exPct)},
-      ' the path. ', {a: 'See what drove the growth', href: '#growth'}]);
+    add([cap(exFlow()) + ' made up ', {b: (flow / growth * 100).toFixed(1) + '%'}, ' of the growth since ' + TT.base_year
+      + '. Without them, exports would ' + still + 'be ', {b: vsPath(exPct)}, ' the path. ',
+      {a: 'See what drove the growth', href: '#growth'}]);
   } else {
     add(['Since ' + TT.base_year + ', exports outside the US ' + (growth < 0 ? 'fell ' : 'grew '), {b: bn(growth)}, '. ',
       {a: 'See what drove the change', href: '#growth'}]);
   }
 }
 
-// What it takes from here: the yearly growth still needed, and how long today's level stays ahead of the path.
+// What it takes from here: the yearly growth still needed to double by the target year.
 function renderAhead() {
   const i = TT.index.length - 1, v = TT.index[i];
   const left = ttOffset(TT.target_year + '-12') - i;          // months to December of the target year
   const need = (Math.pow(200 / v, 12 / left) - 1) * 100, path = TT.growth_pct;
   const segs = ['To double by ' + TT.target_year + ' from here, exports need to grow ', {b: need.toFixed(1) + '% a year'},
     ', ' + (need <= path ? 'down' : 'up') + ' from the ' + path.toFixed(1) + '% the path assumes.'];
-  if (ttAt('gap_pct', i) > ON_PACE) {
-    const k = Math.ceil(12 * Math.log(v / 100) / Math.log(1 + GROWTH_RATE));   // months after path_start
-    segs.push(' If they stopped growing, they would stay above the path until about ', {b: monthLabel(ttMonth(TT_P0 + k))}, '.');
-  }
   segments($('tt-ahead'), segs);
 }
 
