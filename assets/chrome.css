@@ -90,3 +90,13 @@
   .tl-footer-grid { grid-template-columns: 1fr; }
   .tl-footer-tagline { margin-left: 0; flex-basis: 100%; }
 }
+
+/* Touch screens: every header and footer link gets at least a 44px tap area. Most grow invisibly, so the layout stays the same */
+@media (max-width: 720px), (pointer: coarse) {
+  .tl-tab, .tl-subscribe, .tl-product-name, .tl-product-tabs a { position: relative; }
+  .tl-tab::after, .tl-product-tabs a::after { content: ""; position: absolute; inset: -4px -8px; }
+  .tl-subscribe::after { content: ""; position: absolute; inset: -6px -4px; }
+  .tl-product-name::after { content: ""; position: absolute; inset: -5px 0; }
+  .tl-footer-grid a { padding: 11px 0; }
+  .tl-footer-bottom a { padding: 15px 0; }
+}

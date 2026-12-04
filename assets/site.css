@@ -223,3 +223,12 @@ figcaption { font-size: 14px; color: var(--color-text-tertiary); margin-top: 8px
 }
 
 .why { max-width: 760px; margin: 0 0 24px; }
+
+/* Touch screens: buttons and stand-alone links get a 44px tap area */
+@media (max-width: 760px), (pointer: coarse) {
+  .btn { height: 44px; border-radius: 22px; }
+  .filter { min-height: 44px; padding: 10px 16px; }
+  .product-links a:not(.btn), .section-head a, .share a, .share button { display: inline-block; padding: 10px 0; }
+  .product-links { gap: 4px 20px; }
+  .share { gap: 0 20px; }
+}

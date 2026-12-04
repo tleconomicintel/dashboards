@@ -19,7 +19,7 @@
 
 
 <!-- tl-chrome:head -->
-<link rel="stylesheet" href="/assets/chrome.css?v=b37c17ea">
+<link rel="stylesheet" href="/assets/chrome.css?v=339c1ff1">
 <link rel="icon" type="image/png" href="/assets/logo.png">
 <!-- /tl-chrome:head -->
 
@@ -230,6 +230,18 @@ a.tb-btn { text-decoration: none; }
 .next-item:hover .next-title { color: var(--link); text-decoration: underline; }
 .next-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
+/* Touch screens: every control gets a 44px tap area; selects use 16px text so phones don't zoom in */
+@media (max-width: 760px), (pointer: coarse) {
+  select, .controls select { min-height: 44px; font-size: 16px; }
+  .tb-btn { height: 44px; padding: 0 14px; border-radius: 22px; }
+  .seg button { min-height: 44px; padding: 10px 16px; }
+  .check { min-height: 44px; }
+  .check input { width: 18px; height: 18px; margin: 0; }
+  .data-table summary { padding: 12px 0; }
+  .cmp td { padding-top: 12px; padding-bottom: 12px; }
+  .cmp th button { position: relative; }
+  .cmp th button::after { content: ""; position: absolute; inset: -14px -4px; }
+}
 @media (max-width: 760px) {
   .wrap { padding-top: 22px; }
   .page-title { font-size: 26px; }
