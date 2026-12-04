@@ -93,6 +93,7 @@ p { text-wrap: pretty; }
 /* Heading */
 .page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; margin-bottom: 18px; }
 .page-title { font-family: var(--font-serif); font-size: 34px; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+.page-lede { max-width: 780px; margin: 0 0 8px; font-size: 18px; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }   /* tracker page */
 .key-figures { margin: 4px 0 10px; padding-left: 20px; font-size: 17px; line-height: 1.55; color: var(--text-2); }
 .key-figures li { margin: 2px 0; padding-left: 2px; }
 .key-figures b { color: var(--text-1); font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -198,6 +199,7 @@ a.tb-btn { text-decoration: none; }
 @media (max-width: 760px) {
   .wrap { padding-top: 22px; }
   .page-title { font-size: 26px; }
+  .page-lede { font-size: 16px; }
   .key-figures { font-size: 15.5px; }
   .next { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat-value { font-size: 26px; }
