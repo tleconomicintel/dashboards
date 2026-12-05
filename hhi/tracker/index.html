@@ -142,7 +142,7 @@ select { width: 100%; padding: 8px 10px; font-size: 14px; border: 1px solid var(
 .swatch-ev { width: 10px; height: 10px; border: 0; border-radius: 2px; }
 .legend-hint { color: var(--text-3); }
 .swatch-path { border-top: 2px dashed var(--path); }
-.swatch-excl { border-top: 2px solid var(--line-2); }
+.swatch-excl { border-top: 3px dotted var(--line-2); }
 svg text { font-variant-numeric: tabular-nums; }
 @keyframes tl-draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
 .draw-in { stroke-dasharray: var(--len); animation: tl-draw 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -335,6 +335,7 @@ a.tb-btn { text-decoration: none; }
     <svg id="tt-chart" role="img" tabindex="0" aria-labelledby="tt-card-title tt-figures" aria-describedby="tt-keys"></svg>
     <p class="sr-only" id="tt-keys">Use the left and right arrow keys to read each month, up and down to move a year.</p>
     <div class="hero-tooltip" id="tt-tooltip"></div>
+    <p class="sr-only" id="tt-live" aria-live="polite"></p>
     <p class="tt-ahead" id="tt-ahead"></p>
     <p class="tt-note">Domestic exports of goods only. Each point is a 12-month total, indexed so that 2024 = 100. The federal goal also covers services. <a href="/hhi/methodology/#tracking-the-goal-to-double-non-us-exports">How it is measured</a></p>
     <details class="data-table">
@@ -635,7 +636,8 @@ function renderTrackerChart() {
   const area = svgEl('path', {d: actual + 'L' + sx(e).toFixed(1) + ',' + y1 + 'L' + sx(0).toFixed(1) + ',' + y1 + 'Z', fill: 'url(#tt-area)', stroke: 'none'});
   svg.append(defs, area);
   svg.appendChild(svgEl('path', {d: line(TT_P0, e, i => ttAt('path', i)), fill: 'none', stroke: 'var(--path)', 'stroke-width': 1.75, 'stroke-dasharray': '5,4'}));
-  if (showEx) svg.appendChild(svgEl('path', {d: line(0, e, i => EX.index[i]), fill: 'none', stroke: 'var(--line-2)', 'stroke-width': 1.75, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}));
+  // Dotted, so it never relies on shade alone to tell it from the solid actual line (WCAG 1.4.1)
+  if (showEx) svg.appendChild(svgEl('path', {d: line(0, e, i => EX.index[i]), fill: 'none', stroke: 'var(--line-2)', 'stroke-width': 2.25, 'stroke-dasharray': '0.1,4.5', 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}));
   const main = svgEl('path', {d: actual, fill: 'none', stroke: 'var(--line)', 'stroke-width': 2.25, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'});
   svg.appendChild(main);
   svg.appendChild(svgEl('circle', {cx: sx(e), cy: sy(TT.index[e]), r: 4.5, fill: 'var(--line)', stroke: 'var(--card)', 'stroke-width': 2}));
@@ -667,8 +669,9 @@ function showTrackerReadout(evt) {
   showTrackerAt(Math.round(t * e));
 }
 
-// The readout for month i (pointer or arrow keys)
-function showTrackerAt(i) {
+// The readout for month i (pointer or arrow keys). With speak, the same figures go to the hidden
+// live region so screen readers hear them; only keyboard moves speak, so a moving mouse stays quiet.
+function showTrackerAt(i, speak) {
   const {sx, sy, guide, dot} = ttChart;
   ttChart.i = i;
   const box = $('tt-chart').getBoundingClientRect(), x = sx(i), y = sy(TT.index[i]);
@@ -684,6 +687,10 @@ function showTrackerAt(i) {
     + (path != null ? row('Required path', path.toFixed(1)) : '')
     + (pct != null && i > TT_P0 ? row('Gap', signed(pct, 1) + '%') : '')
     + (ttState.excl && EX ? row('Without that flow', EX.index[i].toFixed(1)) : '');
+  if (speak) setText('tt-live', '12 months to ' + monthLabel(ttMonth(i)) + ': $' + TT.sum12[i].toFixed(1) + ' billion, index '
+    + TT.index[i].toFixed(1) + (path != null ? ', required path ' + path.toFixed(1) : '')
+    + (pct != null && i > TT_P0 ? ', ' + vsPath(pct) + ' the path' : '')
+    + (ttState.excl && EX ? ', without ' + exFlow() + ' ' + EX.index[i].toFixed(1) : '') + '.');
   tip.style.display = 'block';
 
   const card = $('target').getBoundingClientRect();
@@ -706,14 +713,14 @@ function initTracker() {
   chartEl.addEventListener('pointerdown', showTrackerReadout);
   chartEl.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTrackerReadout(); });
   // Keyboard: focus shows the latest month; arrow keys, Home and End move through the months
-  chartEl.addEventListener('focus', () => showTrackerAt(ttChart.i != null ? ttChart.i : ttChart.e));
+  chartEl.addEventListener('focus', () => showTrackerAt(ttChart.i != null ? ttChart.i : ttChart.e, true));
   chartEl.addEventListener('blur', hideTrackerReadout);
   chartEl.addEventListener('keydown', ev => {
     const step = {ArrowLeft: -1, ArrowRight: 1, ArrowDown: -12, ArrowUp: 12}[ev.key];
     const i = ev.key === 'Home' ? 0 : ev.key === 'End' ? ttChart.e : step != null ? (ttChart.i != null ? ttChart.i : ttChart.e) + step : null;
     if (i == null) return;
     ev.preventDefault();
-    showTrackerAt(Math.max(0, Math.min(ttChart.e, i)));
+    showTrackerAt(Math.max(0, Math.min(ttChart.e, i)), true);
   });
   document.addEventListener('pointerdown', e => { if (!chartEl.contains(e.target)) hideTrackerReadout(); });
   new ResizeObserver(() => {
