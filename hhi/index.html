@@ -27,6 +27,7 @@ else if (location.hash === '#target') location.replace('/hhi/tracker/');   // th
 <!-- tl-chrome:head -->
 <link rel="stylesheet" href="/assets/chrome.css?v=339c1ff1">
 <link rel="icon" type="image/png" href="/assets/logo.png">
+<script data-goatcounter="https://tleconomicintel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- /tl-chrome:head -->
 
 <style>
@@ -337,7 +338,7 @@ a.tb-btn { text-decoration: none; }
         <select id="f-window" aria-label="Time window"><option value="60">Last 5 years</option><option value="120" selected>Last 10 years</option><option value="240">Last 20 years</option><option value="0">Since 1997</option></select>
         <label class="check" for="f-monthly"><input type="checkbox" id="f-monthly"> Monthly</label>
         <label class="check" for="f-events"><input type="checkbox" id="f-events"> Events</label>
-        <button class="tb-btn" type="button" id="chart-png" title="Download the chart as PNG">
+        <button class="tb-btn" type="button" id="chart-png" data-goatcounter-click="dashboard-chart-png" title="Download the chart as PNG">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>PNG</span>
         </button>
@@ -387,7 +388,7 @@ a.tb-btn { text-decoration: none; }
           <button type="button" data-by="product" aria-pressed="true">Products</button>
           <button type="button" data-by="geo" aria-pressed="false">Provinces</button>
         </div>
-        <button class="tb-btn" type="button" id="table-csv" title="Download this table as a CSV file">
+        <button class="tb-btn" type="button" id="table-csv" data-goatcounter-click="dashboard-table-csv" title="Download this table as a CSV file">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>CSV</span>
         </button>
